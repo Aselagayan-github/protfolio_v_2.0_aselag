@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Asela Gayan | Odoo Expert & Software Engineer</title>
+    <title>Asela Gayan | Odoo Technical Developer & Software Engineer</title>
     
     <!-- Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -38,8 +38,14 @@
         
         /* Desktop Navigation Links */
         .nav-links { display: flex; list-style: none; gap: 20px; align-items: center; }
-        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; font-size: 14px; transition: 0.3s; }
-        .nav-links a:hover { color: var(--primary); }
+        .logo { white-space: nowrap; flex-shrink: 0; }
+        .nav-links { gap: 22px; }
+        .nav-links a:not(.btn-contact-nav) { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; white-space: nowrap; position: relative; padding: 6px 0; transition: 0.3s; }
+        .nav-links a:not(.btn-contact-nav)::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--primary), #6366f1); transition: width 0.35s ease; }
+        .nav-links a:not(.btn-contact-nav):hover { color: var(--primary); }
+        .nav-links a:not(.btn-contact-nav):hover::after { width: 100%; }
+        .btn-contact-nav { text-transform: uppercase; letter-spacing: 1.2px; white-space: nowrap; }
+        .nav-links .btn-contact-nav { padding: 11px 26px; font-size: 14px; }
 
         /* EXACT CONTACT BUTTON DESIGN */
         .btn-contact-nav { 
@@ -96,6 +102,323 @@
             .btn-contact-nav { width: 100%; margin-top: 20px; }
             .hero-content h1 { font-size: 2.5rem; }
         }
+        .chip { background: white; color: var(--primary-dark); border: 1px solid rgba(139,92,246,0.25); padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 500; box-shadow: var(--shadow); }
+        .card i { color: var(--primary); }
+        .cert { padding: 15px !important; display: flex; align-items: center; gap: 14px; }
+        .cert i { font-size: 1.4rem; width: 28px; text-align: center; }
+        .cert small { display: block; color: var(--text-muted); font-size: 0.78rem; }
+        .card a { color: var(--primary); text-decoration: none; }
+        @media (max-width: 992px) { #contact .card { grid-template-columns: 1fr !important; padding: 30px !important; } }
+            .skill-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px; }
+        .skill-box { background:white; border-radius:18px; padding:24px; box-shadow:var(--shadow); border:1px solid rgba(139,92,246,0.15); transition:.3s; }
+        .skill-box:hover { transform:translateY(-6px); box-shadow:0 14px 30px rgba(139,92,246,0.25); }
+        .skill-head { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+        .skill-head h4 { font-size:1.05rem; color:var(--text-dark); }
+        .skill-ico { width:46px; height:46px; border-radius:14px; display:flex; align-items:center; justify-content:center; color:white; font-size:1.2rem; background:linear-gradient(135deg,var(--primary),#6366f1); }
+        .skill-chips { display:flex; flex-wrap:wrap; gap:8px; }
+        .chip i { color:var(--primary); margin-right:4px; }
+        .chip { transition:.3s; }
+        .chip:hover { background:var(--primary); color:white; transform:translateY(-2px); }
+        .chip:hover i { color:white; }
+        .hero-badge { display:inline-flex; align-items:center; gap:10px; background:white; color:var(--primary-dark); border:1px solid rgba(139,92,246,0.3); padding:9px 18px; border-radius:30px; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:1.4px; box-shadow:var(--shadow); margin-bottom:18px; }
+        .hero-badge i { color:var(--primary); }
+        .hero-desc { font-weight:700; color:#000; line-height:1.85; font-size:1.05rem; margin-bottom:30px; padding-left:18px; border-left:4px solid var(--primary); }
+        .edu-wrap { display:grid; grid-template-columns:1fr 1.5fr; gap:30px; align-items:start; }
+        .edu-tabs { display:flex; flex-direction:column; gap:16px; }
+        .edu-tab { display:flex; align-items:center; gap:16px; text-align:left; font-family:inherit; cursor:pointer; background:white; border:2px solid transparent; border-radius:18px; padding:18px 20px; box-shadow:var(--shadow); transition:.35s; color:var(--text-dark); }
+        .edu-tab small { display:block; color:var(--primary); font-weight:700; letter-spacing:1px; font-size:0.78rem; margin-bottom:3px; }
+        .edu-tab b { font-size:1rem; line-height:1.3; }
+        .edu-ico { flex:none; width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; background:rgba(139,92,246,0.12); color:var(--primary); font-size:1.2rem; transition:.35s; }
+        .edu-tab:hover { transform:translateX(8px); }
+        .edu-tab.active { border-color:var(--primary); transform:translateX(12px); box-shadow:0 12px 28px rgba(139,92,246,0.28); }
+        .edu-tab.active .edu-ico { background:linear-gradient(135deg,var(--primary),#6366f1); color:white; }
+        .edu-panels { background:white; border-radius:24px; padding:36px; box-shadow:var(--shadow); border:1px solid rgba(139,92,246,0.15); min-height:340px; }
+        .edu-panel { display:none; }
+        .edu-panel.active { display:block; animation:eduIn .55s ease; }
+        @keyframes eduIn { from { opacity:0; transform:translateX(40px); } to { opacity:1; transform:none; } }
+        @keyframes eduPop { from { opacity:0; transform:translateY(14px) scale(.85); } to { opacity:1; transform:none; } }
+        .edu-grade { display:inline-block; background:#dcfce7; color:#166534; padding:4px 14px; border-radius:20px; font-weight:700; font-size:0.8rem; margin-bottom:14px; }
+        .edu-panel h3 { font-size:1.6rem; margin-bottom:10px; }
+        .edu-inst { color:var(--primary-dark); font-weight:600; margin-bottom:8px; }
+        .edu-note { color:var(--text-muted); margin-bottom:22px; }
+        .edu-panel h5 { font-size:1rem; margin-bottom:12px; }
+        .edu-panel h5 i, .edu-inst i { color:var(--primary); margin-right:6px; }
+        .edu-mods { display:flex; flex-wrap:wrap; gap:10px; }
+        .edu-mods span { background:rgba(139,92,246,0.1); color:var(--primary-dark); border:1px solid rgba(139,92,246,0.25); padding:8px 16px; border-radius:20px; font-size:0.85rem; font-weight:500; opacity:0; animation:eduPop .5s ease forwards; }
+        @media (max-width: 992px) { .edu-wrap { grid-template-columns:1fr; } .edu-tab.active, .edu-tab:hover { transform:none; } .edu-panels { padding:24px; } }
+        .xp { position:relative; max-width:1000px; margin:0 auto; padding:10px 0; }
+        .xp::before { content:""; position:absolute; left:50%; top:0; bottom:0; width:4px; margin-left:-2px; border-radius:4px; background:linear-gradient(var(--primary),#6366f1,rgba(139,92,246,0.1)); }
+        .xp-item { position:relative; width:50%; padding:0 50px 40px 0; box-sizing:border-box; opacity:0; transition:opacity .8s ease, transform .8s ease; }
+        .xp-item.left { transform:translateX(-60px); }
+        .xp-item.right { margin-left:50%; padding:0 0 40px 50px; transform:translateX(60px); }
+        .xp-item.show { opacity:1; transform:none; }
+        .xp-dot { position:absolute; top:22px; right:-22px; width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--primary),#6366f1); color:white; display:flex; align-items:center; justify-content:center; border:4px solid #f1f5f9; box-shadow:0 6px 16px rgba(139,92,246,0.4); z-index:2; }
+        .xp-item.right .xp-dot { right:auto; left:-22px; }
+        .xp-cur .xp-dot { animation:xpPulse 2s infinite; }
+        @keyframes xpPulse { 0% { box-shadow:0 0 0 0 rgba(139,92,246,0.6); } 70% { box-shadow:0 0 0 16px rgba(139,92,246,0); } 100% { box-shadow:0 0 0 0 rgba(139,92,246,0); } }
+        .xp-card { background:white; border-radius:20px; padding:26px 28px; box-shadow:var(--shadow); border:1px solid rgba(139,92,246,0.15); position:relative; transition:.35s; }
+        .xp-card::before { content:""; position:absolute; top:34px; right:-10px; width:20px; height:20px; background:white; transform:rotate(45deg); border-top:1px solid rgba(139,92,246,0.15); border-right:1px solid rgba(139,92,246,0.15); }
+        .xp-item.right .xp-card::before { right:auto; left:-10px; transform:rotate(225deg); }
+        .xp-card:hover { transform:translateY(-6px); box-shadow:0 16px 34px rgba(139,92,246,0.28); border-color:var(--primary); }
+        .xp-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+        .xp-date { color:var(--primary); font-weight:700; font-size:0.8rem; letter-spacing:1px; }
+        .xp-now { background:#dcfce7; color:#166534; font-weight:700; font-size:0.72rem; padding:3px 12px; border-radius:20px; text-transform:uppercase; letter-spacing:1px; }
+        .xp-now i { font-size:0.5rem; vertical-align:middle; margin-right:4px; animation:xpBlink 1.2s infinite; }
+        @keyframes xpBlink { 50% { opacity:.2; } }
+        .xp-card h3 { font-size:1.2rem; line-height:1.35; margin-bottom:6px; }
+        .xp-co { color:var(--primary-dark); font-weight:600; margin-bottom:14px; }
+        .xp-co i { margin-right:6px; }
+        .xp-co em { font-style:normal; font-size:0.72rem; margin-left:8px; background:rgba(139,92,246,0.12); padding:3px 10px; border-radius:20px; }
+        .xp-card ul { list-style:none; margin-bottom:16px; }
+        .xp-card li { position:relative; padding-left:22px; margin-bottom:8px; color:var(--text-muted); font-size:0.92rem; line-height:1.6; }
+        .xp-card li::before { content:"\f058"; font-family:"Font Awesome 6 Free"; font-weight:900; position:absolute; left:0; color:var(--primary); font-size:0.8rem; top:2px; }
+        .xp-tags { display:flex; flex-wrap:wrap; gap:8px; }
+        .xp-tags span { background:rgba(139,92,246,0.1); color:var(--primary-dark); border:1px solid rgba(139,92,246,0.25); padding:5px 12px; border-radius:20px; font-size:0.76rem; font-weight:500; }
+        @media (max-width: 992px) {
+            .xp::before { left:22px; }
+            .xp-item, .xp-item.right { width:100%; margin-left:0; padding:0 0 30px 64px; transform:translateY(40px); }
+            .xp-item.show { transform:none; }
+            .xp-dot, .xp-item.right .xp-dot { left:0; right:auto; }
+            .xp-card::before, .xp-item.right .xp-card::before { left:-10px; right:auto; transform:rotate(225deg); }
+        }
+        .xp-side { position:absolute; top:18px; width:calc(100% - 100px); display:flex; flex-direction:column; align-items:center; text-align:center; padding:26px 20px; border-radius:20px; border:2px dashed rgba(139,92,246,0.3); background:rgba(255,255,255,0.55); }
+        .xp-item.left .xp-side { left:calc(100% + 50px); }
+        .xp-item.right .xp-side { right:calc(100% + 50px); }
+        .xp-logo { width:96px; height:96px; border-radius:26px; background:linear-gradient(135deg,var(--primary),#6366f1); color:white; display:flex; align-items:center; justify-content:center; font-size:2.2rem; font-weight:800; box-shadow:0 12px 28px rgba(139,92,246,0.4); animation:xpFloat 3.5s ease-in-out infinite; margin-bottom:14px; }
+        .xp-logo { text-decoration:none; overflow:hidden; transition:transform .3s; }
+        .xp-logo:hover { transform:scale(1.08); }
+        .xp-logo img { width:100%; height:100%; padding:8px; box-sizing:border-box; object-fit:contain; border-radius:26px; background:white; }
+        @keyframes xpFloat { 50% { transform:translateY(-8px) rotate(-3deg); } }
+        .xp-side h4 { font-size:1.15rem; margin-bottom:4px; }
+        .xp-side p { color:var(--primary-dark); font-weight:600; font-size:0.85rem; margin-bottom:8px; }
+        .xp-side small { color:var(--text-muted); font-size:0.78rem; letter-spacing:.5px; }
+        .xp-side small i { color:var(--primary); margin-right:4px; }
+        @media (max-width: 992px) { .xp-side { display:none; } }
+
+        .pj { padding:0; overflow:hidden; display:flex; flex-direction:column; }
+        .pj-img { position:relative; overflow:hidden; aspect-ratio:16/9; }
+        .pj-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s ease; }
+        .pj:hover .pj-img img { transform:scale(1.08); }
+        .pj-ico { position:absolute; right:14px; bottom:-18px; width:46px; height:46px; border-radius:14px; background:white; color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:1.2rem; box-shadow:0 8px 20px rgba(139,92,246,.35); }
+        .pj h3 { margin:26px 22px 6px; }
+        .pj p { margin:0 22px 12px !important; font-size:0.88rem; color:var(--text-muted); }
+        .pj .xp-tags { margin:0 22px 22px; }
+        .pj-sub { text-align:center; margin:60px 0 30px; font-size:1.3rem; text-transform:uppercase; letter-spacing:1.5px; }
+    
+        .pj-lead { color:var(--text-muted); margin-top:10px; }
+        .pj { opacity:0; transform:translateY(50px) scale(.95); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+        .pj.in { opacity:1; transform:none; }
+        .pj.in:hover { transform:translateY(-10px); box-shadow:0 24px 50px rgba(139,92,246,.28); }
+        a.pj-img { cursor:pointer; text-decoration:none; }
+        .pj-img::after { content:""; position:absolute; top:0; left:-80%; width:50%; height:100%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent); transform:skewX(-20deg); transition:left .8s ease; pointer-events:none; }
+        .pj:hover .pj-img::after { left:130%; }
+        .pj-ph { width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.95); font-size:3.6rem; transition:transform .6s ease; }
+        .pj-ph i { color:#fff !important; animation:xpFloat 3.5s ease-in-out infinite; text-shadow:0 10px 24px rgba(0,0,0,.25); }
+        .pj:hover .pj-ph { transform:scale(1.08); }
+        .pj-gh { position:absolute; left:14px; top:14px; background:rgba(15,23,42,.8); color:#fff; font-size:.75rem; font-weight:600; padding:7px 13px; border-radius:30px; opacity:0; transform:translateY(-8px); transition:all .35s ease; z-index:2; }
+        .pj:hover .pj-gh { opacity:1; transform:none; }
+        .pj-img img { transition:transform .6s ease, filter .6s ease; }
+        .pj:hover .pj-img img { filter:saturate(1.15); }
+        @media (prefers-reduced-motion: reduce) { .pj { opacity:1; transform:none; transition:none; } }
+    
+        .btn-gh { display:inline-flex; align-items:center; gap:12px; padding:16px 34px; border-radius:50px; background:linear-gradient(135deg,var(--primary),#6366f1); color:#fff !important; font-weight:700; text-decoration:none; text-transform:uppercase; letter-spacing:1px; font-size:.9rem; box-shadow:0 12px 28px rgba(139,92,246,.4); transition:transform .3s ease, box-shadow .3s ease; }
+        .btn-gh .fa-github { font-size:1.4rem; }
+        .btn-gh .fa-arrow-right { transition:transform .3s ease; }
+        .btn-gh:hover { transform:translateY(-4px); box-shadow:0 18px 36px rgba(139,92,246,.5); }
+        .btn-gh:hover .fa-arrow-right { transform:translateX(6px); }
+
+        .cc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;max-width:760px;margin:0 auto 30px}
+        .cc-stats div{background:#fff;border-radius:18px;padding:16px;text-align:center;box-shadow:0 6px 18px rgba(139,92,246,.12);border-bottom:3px solid var(--primary)}
+        .cc-stats b{display:block;font-size:2rem;background:linear-gradient(135deg,#8b5cf6,#6d28d9);-webkit-background-clip:text;background-clip:text;color:transparent}
+        .cc-stats span{font-size:.8rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+        .cc-filter{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:32px}
+        .cc-filter button{border:1px solid rgba(139,92,246,.35);background:#fff;color:var(--primary-dark);padding:9px 18px;border-radius:30px;font:600 .85rem Poppins,sans-serif;cursor:pointer;transition:.3s}
+        .cc-filter button:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(139,92,246,.25)}
+        .cc-filter button.on{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border-color:transparent}
+        .cc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:26px}
+        .cc{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,.08);cursor:pointer;opacity:0;transform:translateY(34px) scale(.97);transition:opacity .6s,transform .6s,box-shadow .35s}
+        .cc.in{opacity:1;transform:none}
+        .cc.in:hover{transform:translateY(-10px);box-shadow:0 22px 44px rgba(139,92,246,.28)}
+        .cc.hide{display:none}
+        .cc.pop{animation:ccPop .5s both}
+        @keyframes ccPop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+        .cc-img{position:relative;height:190px;overflow:hidden;background:#ede9fe;border-bottom:3px solid var(--primary)}
+        .cc-img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+        .cc:hover .cc-img img{transform:scale(1.1)}
+        .cc-img::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .8s}
+        .cc:hover .cc-img::after{left:130%}
+        .cc-ico{position:absolute;top:12px;left:12px;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(109,40,217,.4);z-index:2}
+        .cc-ico i{color:#fff !important;font-size:1rem;width:auto}
+        .cc-view{position:absolute;inset:auto 0 0 0;padding:10px;text-align:center;color:#fff;font-size:.82rem;font-weight:600;background:linear-gradient(transparent,rgba(76,29,149,.9));transform:translateY(100%);transition:.35s;z-index:2}
+        .cc:hover .cc-view{transform:none}
+        .cc-view i{color:#fff !important}
+        .cc-body{padding:18px 20px 20px}
+        .cc-body h4{font-size:1.02rem;margin-bottom:6px;color:var(--text-main,#0f172a)}
+        .cc-body p{font-size:.84rem;color:var(--text-muted);margin-bottom:10px}
+        .cc-body p i{color:var(--primary);margin-right:4px}
+        .cc-meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;margin-bottom:12px;color:var(--text-muted)}
+        .cc-ok{color:#16a34a;font-weight:600}
+        .cc-ok i{color:#16a34a}
+        .cc-body .xp-tags span{font-size:.7rem;padding:4px 10px}
+        .cc-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+        .cc-chip{background:#fff;border:1px solid rgba(139,92,246,.25);padding:10px 18px;border-radius:30px;font-size:.85rem;font-weight:500;box-shadow:0 4px 12px rgba(139,92,246,.1);transition:.3s}
+        .cc-chip:hover{transform:translateY(-4px);box-shadow:0 10px 20px rgba(139,92,246,.25)}
+        .cc-chip i{color:var(--primary);margin-right:6px}
+
+        .cc-sec{position:relative;overflow:hidden;background:linear-gradient(160deg,#0b0726,#1e1b4b 55%,#3b0f7a)}
+        .cc-sec>*{position:relative;z-index:1}
+        .cc-sec>.cc-orb{position:absolute;z-index:0;border-radius:50%;filter:blur(70px);opacity:.55;animation:ccFloat 14s ease-in-out infinite}
+        .cc-orb.o1{width:360px;height:360px;background:#8b5cf6;top:-90px;left:-80px}
+        .cc-orb.o2{width:300px;height:300px;background:#2563eb;top:35%;right:-90px;animation-delay:-5s}
+        .cc-orb.o3{width:340px;height:340px;background:#db2777;bottom:-110px;left:30%;animation-delay:-9s;opacity:.35}
+        @keyframes ccFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-50px)}}
+        .cc-sec h2{color:#fff !important;-webkit-text-fill-color:#fff}
+        .cc-sec .pj-lead{color:#c4b5fd}
+        .cc-eyebrow{display:inline-block;padding:6px 16px;border-radius:30px;background:rgba(255,255,255,.1);border:1px solid rgba(196,181,253,.4);color:#ddd6fe;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+        .cc-eyebrow i{color:#fbbf24 !important;margin-right:6px}
+        .cc-stats div{background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);border-bottom:3px solid #a78bfa;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:.3s}
+        .cc-stats div:hover{transform:translateY(-6px);background:rgba(255,255,255,.14)}
+        .cc-stats div>i{display:block;font-size:1.2rem;color:#fbbf24 !important;margin-bottom:6px}
+        .cc-stats b{background:linear-gradient(135deg,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text}
+        .cc-stats span{color:#c4b5fd}
+        .cc-marq{overflow:hidden;margin:0 -20px 30px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+        .cc-track{display:flex;gap:14px;width:max-content;animation:ccMarq 34s linear infinite}
+        .cc-marq:hover .cc-track{animation-play-state:paused}
+        .cc-track span{white-space:nowrap;padding:8px 20px;border-radius:30px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#e9d5ff;font-size:.85rem;font-weight:500}
+        @keyframes ccMarq{to{transform:translateX(-50%)}}
+        .cc-filter button{background:rgba(255,255,255,.08);color:#e9d5ff;border-color:rgba(255,255,255,.2)}
+        .cc-filter button:hover{background:rgba(255,255,255,.18);box-shadow:0 8px 22px rgba(139,92,246,.45)}
+        .cc-filter button.on{box-shadow:0 8px 24px rgba(139,92,246,.6)}
+        .cc{--ic:#8b5cf6;position:relative;transform-style:preserve-3d;will-change:transform;box-shadow:0 14px 34px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2)}
+        .cc.in{transition:opacity .6s,box-shadow .35s,transform .15s ease-out}
+        .cc.in:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-10px);box-shadow:0 26px 54px rgba(0,0,0,.5),0 0 0 2px var(--ic),0 0 34px color-mix(in srgb,var(--ic) 60%,transparent)}
+        .cc-img{border-bottom-color:var(--ic)}
+        .cc-ico{background:var(--ic)}
+        .cc-body p i{color:var(--ic)}
+        .cc-rib{position:absolute;top:12px;right:12px;z-index:3;padding:5px 11px;border-radius:20px;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 6px 14px rgba(0,0,0,.35);animation:ccPulse 2.6s ease-in-out infinite}
+        .cc-rib i{color:inherit !important;margin-right:4px}
+        .cc-rib.gold{background:linear-gradient(135deg,#fde68a,#f59e0b,#b45309);color:#3b2300}
+        .cc-rib.blue{background:linear-gradient(135deg,#60a5fa,#2563eb);color:#fff}
+        @keyframes ccPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+        .cc-img::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 60%,rgba(15,10,46,.25));pointer-events:none}
+        .cc-lb{position:fixed;inset:0;background:rgba(15,10,40,.92);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:9999;opacity:0;pointer-events:none;transition:opacity .3s}
+        .cc-lb.open{opacity:1;pointer-events:auto}
+        .cc-lb figure{margin:0;max-width:86vw;text-align:center;transform:scale(.9);transition:transform .35s}
+        .cc-lb.open figure{transform:none}
+        .cc-lb img{max-width:100%;max-height:78vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);background:#fff}
+        .cc-lb figcaption{color:#fff;margin-top:14px;font-size:.95rem}
+        .cc-x,.cc-nav{position:absolute;border:0;color:#fff;background:rgba(255,255,255,.14);width:46px;height:46px;border-radius:50%;font-size:1.4rem;cursor:pointer;transition:.3s}
+        .cc-x:hover,.cc-nav:hover{background:var(--primary)}
+        .cc-x{top:22px;right:22px}.cc-prev{left:22px}.cc-next{right:22px}
+        .cc-nav{top:50%;margin-top:-23px}
+        @media (prefers-reduced-motion:reduce){.cc{opacity:1;transform:none}}
+
+        .pjc{position:relative;padding:0 64px}
+        .pjc-view{overflow:hidden;padding:26px 6px 46px;margin:-26px -6px -46px}
+        .pjc-track{display:flex;gap:32px;transition:transform .9s cubic-bezier(.65,.05,.25,1);will-change:transform}
+        .pjc .pj{flex:0 0 calc((100% - 96px)/4);opacity:.45;transform:scale(.93);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+        .pjc .pj.vis{opacity:1;transform:none}
+        .pjc .pj.vis:hover{transform:translateY(-10px);box-shadow:0 24px 50px rgba(139,92,246,.28)}
+        .pjc-btn{position:absolute;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;border:0;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-size:1.05rem;cursor:pointer;box-shadow:0 10px 24px rgba(109,40,217,.45);z-index:5;transition:.3s}
+        .pjc-btn i{color:#fff !important}
+        .pjc-btn:hover{transform:scale(1.14);box-shadow:0 14px 30px rgba(109,40,217,.6)}
+        .pjc-btn:active{transform:scale(.95)}
+        .pjc-prev{left:0}.pjc-next{right:0}
+        .pjc-dots{display:flex;justify-content:center;gap:9px;margin-top:62px}
+        .pjc-dots button{width:10px;height:10px;border-radius:10px;border:0;background:rgba(139,92,246,.25);cursor:pointer;padding:0;transition:.4s}
+        .pjc-dots button.on{width:32px;background:linear-gradient(90deg,#8b5cf6,#6d28d9)}
+        .pjc-bar{height:3px;max-width:220px;margin:14px auto 0;background:rgba(139,92,246,.15);border-radius:3px;overflow:hidden}
+        .pjc-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#c4b5fd)}
+        @media (max-width:1200px){.pjc .pj{flex-basis:calc((100% - 64px)/3)}}
+        @media (max-width:900px){.pjc .pj{flex-basis:calc((100% - 32px)/2)}.pjc{padding:0 54px}}
+        @media (max-width:600px){.pjc .pj{flex-basis:100%}.pjc{padding:0 46px}.pjc-btn{width:42px;height:42px;margin-top:-21px}.pjc-track{gap:32px}}
+
+        .hs{position:relative;overflow:hidden}
+        .hs-i{display:block;color:var(--primary);font-size:1.1rem;margin-bottom:4px}
+        .hs h3{font-variant-numeric:tabular-nums}
+        .hs.done{animation:hsPop .6s cubic-bezier(.2,.8,.2,1)}
+        @keyframes hsPop{50%{transform:scale(1.08);box-shadow:0 14px 30px rgba(139,92,246,.35)}}
+
+        .sk-wall{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:0 auto 34px;max-width:880px}
+        .sk-logo{width:92px;padding:14px 8px 10px;background:#fff;border-radius:20px;text-align:center;box-shadow:var(--shadow);border:1px solid rgba(139,92,246,.15);animation:skFloat 4.5s ease-in-out infinite;transition:.35s;cursor:default}
+        .sk-logo img{width:44px;height:44px;object-fit:contain;display:block;margin:0 auto 8px;transition:transform .4s}
+        .sk-logo small{font-size:.7rem;font-weight:600;color:var(--text-muted)}
+        .sk-logo:hover{animation-play-state:paused;transform:translateY(-10px) scale(1.1);box-shadow:0 18px 34px rgba(139,92,246,.35);border-color:var(--primary)}
+        .sk-logo:hover img{transform:rotate(-8deg) scale(1.15)}
+        @keyframes skFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+        .sk-img{width:18px;height:18px;object-fit:contain;vertical-align:-4px;margin-right:6px}
+        .chip:hover .sk-img{transform:scale(1.25) rotate(-8deg)}
+        .sk-img{transition:transform .3s}
+        @media (prefers-reduced-motion:reduce){.sk-logo{animation:none}}
+
+        .ccp{position:relative;padding:0 56px}
+        .ccp-view{overflow:hidden;padding:26px 0 40px;margin:-26px 0 -40px}
+        .ccp-track{display:flex;transition:transform .9s cubic-bezier(.65,.05,.25,1);will-change:transform}
+        .ccp-page{flex:0 0 100%;display:grid;gap:20px;box-sizing:border-box;padding:0 2px;align-content:start}
+        .ccp .cc-img{height:118px}
+        .ccp .cc-ico{width:30px;height:30px;border-radius:10px;top:8px;left:8px}
+        .ccp .cc-ico i{font-size:.8rem}
+        .ccp .cc-rib{top:8px;right:8px;font-size:.55rem;padding:3px 7px}
+        .ccp .cc-body{padding:12px 12px 14px}
+        .ccp .cc-body h4{font-size:.86rem;line-height:1.3;margin-bottom:4px;min-height:2.2em}
+        .ccp .cc-body p{font-size:.72rem;margin-bottom:6px}
+        .ccp .cc-meta{font-size:.68rem;margin-bottom:8px;flex-wrap:wrap;gap:4px}
+        .ccp .cc-body .xp-tags{gap:5px}
+        .ccp .cc-body .xp-tags span{font-size:.6rem;padding:3px 7px}
+        .ccp .cc-view{font-size:.7rem;padding:7px}
+        .ccp ~ .pjc-dots{margin-top:56px}
+        .ccp ~ .pjc-bar{background:rgba(255,255,255,.15)}
+        .ccp .pjc-prev{left:-4px}.ccp .pjc-next{right:-4px}
+        @media (max-width:900px){.ccp{padding:0 46px}.ccp .pjc-btn{width:42px;height:42px;margin-top:-21px}.ccp .cc-img{height:130px}}
+    
+        /* Services */
+        .sv-sec{position:relative;overflow:hidden;background:transparent;color:var(--dark,#1e293b);padding:90px 8%}
+        .sv-orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.14;pointer-events:none;animation:svOrb 14s ease-in-out infinite alternate}
+        .sv-orb.o1{width:340px;height:340px;background:#8b5cf6;top:-80px;left:-60px}
+        .sv-orb.o2{width:300px;height:300px;background:#3b82f6;bottom:-80px;right:-40px;animation-delay:-6s}
+        @keyframes svOrb{to{transform:translate(60px,40px) scale(1.2)}}
+        .sv-head{position:relative;text-align:center;margin-bottom:50px}
+        .sv-head h2{margin:14px 0 10px}
+        .sv-eye{display:inline-block;padding:6px 16px;border-radius:99px;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.4);color:#7c3aed;font-size:.85rem;font-weight:600}
+        .sv-lead{color:#64748b;max-width:620px;margin:0 auto}
+        .sv-grid{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+        .sv-card{position:relative;padding:34px 28px 26px;border-radius:22px;background:#fff;border:1px solid #e9e5f7;box-shadow:0 8px 24px rgba(15,23,42,.06);opacity:0;transform:translateY(40px) scale(.96);transition:opacity .7s var(--d,0ms),transform .7s var(--d,0ms),border-color .3s,box-shadow .3s;overflow:hidden}
+        .sv-card.in{opacity:1;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+        .sv-card.in.mv{transition:border-color .3s,box-shadow .3s,transform .08s}
+        .sv-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.12),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+        .sv-card::after{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,#8b5cf6,#60a5fa);transition:width .5s}
+        .sv-card:hover{border-color:#8b5cf6;box-shadow:0 20px 50px rgba(139,92,246,.25)}
+        .sv-card:hover::before{opacity:1}.sv-card:hover::after{width:100%}
+        .sv-num{position:absolute;top:16px;right:22px;font-size:3rem;font-weight:800;color:rgba(139,92,246,.1)}
+        .sv-ic{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:1.6rem;color:#fff;background:linear-gradient(135deg,#8b5cf6,#6366f1);box-shadow:0 10px 24px rgba(139,92,246,.5);margin-bottom:18px;transition:transform .5s}
+        .sv-card:hover .sv-ic{transform:rotate(-8deg) scale(1.12)}
+        .sv-ic i{animation:svPulse 3s ease-in-out infinite}
+        @keyframes svPulse{50%{transform:scale(1.15)}}
+        .sv-card h3{color:#1e293b;margin-bottom:8px;font-size:1.2rem}
+        .sv-card p{color:#64748b;font-size:.93rem;line-height:1.6;margin-bottom:14px}
+        .sv-card ul{list-style:none;padding:0;margin:0 0 16px}
+        .sv-card li{color:#334155;font-size:.9rem;padding:4px 0;display:flex;gap:10px;align-items:center;transform:translateX(-10px);opacity:0;transition:.5s calc(var(--d,0ms) + var(--i,0)*80ms)}
+        .sv-card.in li{transform:none;opacity:1}
+        .sv-card li i{color:#10b981;font-size:.75rem}
+        .sv-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+        .sv-tags span{font-size:.75rem;padding:4px 11px;border-radius:99px;background:rgba(139,92,246,.1);color:#6d28d9;border:1px solid rgba(139,92,246,.3)}
+        .sv-more{color:#7c3aed;font-weight:600;text-decoration:none;font-size:.9rem}
+        .sv-more i{transition:transform .3s;margin-left:4px}.sv-more:hover i{transform:translateX(6px)}
+        .sv-proc{position:relative;margin-top:70px;text-align:center}
+        .sv-proc>h3{color:#1e293b;font-size:1.5rem;margin-bottom:30px}
+        .sv-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;position:relative}
+        .sv-step{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(24px);transition:.6s}
+        .sv-step.in{opacity:1;transform:none}
+        .sv-step b{color:#1e293b}.sv-step span{color:#64748b;font-size:.88rem}
+        .sv-sn{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;color:#7c3aed;background:#fff;border:2px solid #8b5cf6;box-shadow:0 0 0 6px rgba(139,92,246,.15);animation:svRing 2.6s ease-in-out infinite}
+        @keyframes svRing{50%{box-shadow:0 0 0 14px rgba(139,92,246,0)}}
+        .sv-cta{position:relative;margin-top:60px;padding:34px 40px;border-radius:22px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;background:linear-gradient(120deg,#7c3aed,#4f46e5,#7c3aed);background-size:200% 100%;animation:svGrad 6s linear infinite}
+        @keyframes svGrad{to{background-position:200% 0}}
+        .sv-cta h3{color:#fff;margin-bottom:4px}.sv-cta p{color:#e9e5ff}
+        .sv-btn{background:#fff;color:#4c1d95;padding:14px 28px;border-radius:99px;font-weight:700;text-decoration:none;transition:transform .3s,box-shadow .3s}
+        .sv-btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 12px 26px rgba(0,0,0,.35)}
+        @media(max-width:600px){.sv-sec{padding:70px 5%}.sv-cta{text-align:center;justify-content:center}}
+        @media(prefers-reduced-motion:reduce){.sv-orb,.sv-ic i,.sv-sn,.sv-cta{animation:none}}
     </style>
 </head>
 <body>
@@ -121,19 +444,21 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="hero-content">
+            <div class="hero-badge"><i class="fa-solid fa-diagram-project"></i> Business Solution Development &amp; Architecture</div>
             <h1>Hello, I’m <br><span class="highlight">Asela Gayan</span></h1>
             <div class="typing-container">a <span id="feature-text"></span></div>
-            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 30px;">First Class BSc (Hons) Software Engineer specialized in Odoo ERP (V12-V19) and AI Integration. High-performance Odoo solution architect with 2+ years of experience.</p>
-            
+            <p class="hero-desc">First Class BSc (Hons) Software Engineer at Nerosoft Solutions with 3+ years of experience, specialised in Odoo development (v17–v20), Python ORM, XML/QWeb and API integration.</p>
+
             <div style="display: flex; gap: 20px; flex-wrap: wrap;">
                 <a href="#projects" class="btn-contact-nav">View Work</a>
-                <a href="assets/Asela_Gayan_CV.pdf" download class="btn-contact-nav" style="background: transparent; color: var(--primary)!important; border: 2.5px solid var(--primary); box-shadow: none;">Download CV</a>
+                <a href="https://drive.google.com/file/d/1qnFALoaJ82l8Jn8Ew6pKnT5tVmvKn1YQ/view?usp=sharing" target="_blank" class="btn-contact-nav" style="background: transparent; color: var(--primary)!important; border: 2.5px solid var(--primary); box-shadow: none;">Download CV</a>
             </div>
 
             <div style="display:flex; gap:20px; margin-top:40px; flex-wrap:wrap;">
-                <div class="card" style="padding:15px; flex:1; text-align:center;"><h3>2+ Y.</h3><p style="font-size:0.8rem">Odoo Dev</p></div>
-                <div class="card" style="padding:15px; flex:1; text-align:center;"><h3>1st</h3><p style="font-size:0.8rem">Class Hons</p></div>
-                <div class="card" style="padding:15px; flex:1; text-align:center;"><h3>30+</h3><p style="font-size:0.8rem">Projects</p></div>
+                <div class="card hs" style="padding:15px; flex:1; text-align:center;"><i class="fa-solid fa-code hs-i"></i><h3><span class="cnt" data-count="3" data-suf="+ Yrs">0+ Yrs</span></h3><p style="font-size:0.8rem">Odoo Dev</p></div>
+                <div class="card hs" style="padding:15px; flex:1; text-align:center;"><i class="fa-solid fa-graduation-cap hs-i"></i><h3><span class="cnt" data-count="1" data-suf="st">0st</span></h3><p style="font-size:0.8rem">Class Hons</p></div>
+                <div class="card hs" style="padding:15px; flex:1; text-align:center;"><i class="fa-solid fa-award hs-i"></i><h3><span class="cnt" data-count="30" data-suf="+">0+</span></h3><p style="font-size:0.8rem">Certifications</p></div>
+                <div class="card hs" style="padding:15px; flex:1; text-align:center;"><i class="fa-solid fa-diagram-project hs-i"></i><h3><span class="cnt" data-count="21" data-suf="+">0+</span></h3><p style="font-size:0.8rem">Projects</p></div>
             </div>
         </div>
         <div class="hero-image">
@@ -143,16 +468,28 @@
 
     <section id="about">
     <div class="info-card" style="display: flex; gap: 50px; align-items: center; flex-wrap: wrap;">
-        <div style="flex: 1; min-width: 300px;"><img src="image/profile_photo.jpg" style="width: 100%; border-radius: 30px; box-shadow: var(--shadow);"></div>
+        <div style="flex: 1; min-width: 300px;"><img src="image/profile_photo.jpg" alt="Asela Gayan" style="width: 100%; border-radius: 30px; box-shadow: var(--shadow);"></div>
         <div style="flex: 1.5;">
             <span style="color:var(--primary); font-weight:700; text-transform:uppercase;">Who am I?</span>
-            <h2 style="font-size: 2.5rem; margin: 15px 0;">Expert Odoo Solution Developer</h2>
-            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 25px;">I transform complex business requirements into seamless Odoo ERP modules. My expertise includes Version Migration (V14 to V19), API integrations, and building modern front-ends with OWL and React. My goal is to build software that not only functions but delivers tangible ROI for business owners.</p>
+            <h2 style="font-size: 2.2rem; margin: 15px 0; text-transform: uppercase; letter-spacing: 1px; line-height:1.2;">Odoo Technical &amp; Functional Developer</h2>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 18px;">I customise and extend Odoo modules (Accounting, Sales, Inventory, Purchase, CRM, Manufacturing, Project, Point of Sale, Website / eCommerce, Human Resources and Helpdesk), write Python backend and ORM logic, build XML views, reports and QWeb templates, and implement workflows, validations and automation. I also build OWL dashboards, dynamic Odoo websites and third-party API integrations, and I support deployment, testing and Git-based delivery.</p>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 25px;">Beyond Odoo I build machine-learning projects, Flask and React apps, and websites with HTML, CSS and JS. Languages: English (professional working) and Sinhala (full professional).</p>
             <div style="display: flex; gap: 20px; font-size: 1.5rem; color: var(--primary);">
-                <a href="https://linkedin.com/in/asela-gayan-503687212/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="#"><i class="fab fa-github"></i></a>
-                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.linkedin.com/in/asela-g-503687212/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/Aselagayan-github" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.facebook.com/asela.gayan.313" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
             </div>
+        </div>
+    </div>
+    <div style="margin-top:50px;">
+        <h3 style="text-align:center; margin-bottom:24px;">Core Skills</h3>
+        <div class="sk-wall"><div class="sk-logo" style="animation-delay:0.00s" title="Python"><img src="image/skills/python.svg" alt="Python" loading="lazy"><small>Python</small></div><div class="sk-logo" style="animation-delay:0.15s" title="Odoo"><img src="image/skills/odoo.svg" alt="Odoo" loading="lazy"><small>Odoo</small></div><div class="sk-logo" style="animation-delay:0.30s" title="PostgreSQL"><img src="image/skills/postgresql.svg" alt="PostgreSQL" loading="lazy"><small>PostgreSQL</small></div><div class="sk-logo" style="animation-delay:0.45s" title="JavaScript"><img src="image/skills/javascript.svg" alt="JavaScript" loading="lazy"><small>JavaScript</small></div><div class="sk-logo" style="animation-delay:0.60s" title="React"><img src="image/skills/react.svg" alt="React" loading="lazy"><small>React</small></div><div class="sk-logo" style="animation-delay:0.75s" title="HTML5"><img src="image/skills/html5.svg" alt="HTML5" loading="lazy"><small>HTML5</small></div><div class="sk-logo" style="animation-delay:0.90s" title="CSS3"><img src="image/skills/css3.svg" alt="CSS3" loading="lazy"><small>CSS3</small></div><div class="sk-logo" style="animation-delay:1.05s" title="Flask"><img src="image/skills/flask.svg" alt="Flask" loading="lazy"><small>Flask</small></div><div class="sk-logo" style="animation-delay:1.20s" title="Django"><img src="image/skills/django.svg" alt="Django" loading="lazy"><small>Django</small></div><div class="sk-logo" style="animation-delay:1.35s" title="Java"><img src="image/skills/java.svg" alt="Java" loading="lazy"><small>Java</small></div><div class="sk-logo" style="animation-delay:1.50s" title="Spring Boot"><img src="image/skills/spring.svg" alt="Spring Boot" loading="lazy"><small>Spring Boot</small></div><div class="sk-logo" style="animation-delay:1.65s" title="Git"><img src="image/skills/git.svg" alt="Git" loading="lazy"><small>Git</small></div><div class="sk-logo" style="animation-delay:1.80s" title="Postman"><img src="image/skills/postman.svg" alt="Postman" loading="lazy"><small>Postman</small></div><div class="sk-logo" style="animation-delay:1.95s" title="Azure"><img src="image/skills/azure.svg" alt="Azure" loading="lazy"><small>Azure</small></div><div class="sk-logo" style="animation-delay:2.10s" title="PyTorch"><img src="image/skills/pytorch.svg" alt="PyTorch" loading="lazy"><small>PyTorch</small></div><div class="sk-logo" style="animation-delay:2.25s" title="XML"><img src="image/skills/xml.svg" alt="XML" loading="lazy"><small>XML</small></div></div>
+        <div class="skill-grid">
+            <div class="skill-box"><div class="skill-head"><span class="skill-ico"><i class="fa-solid fa-cubes"></i></span><h4>Odoo Development</h4></div><div class="skill-chips"><span class="chip"><img class="sk-img" src="image/skills/odoo.svg" alt="" loading="lazy"> Odoo 17 / 18 / 19 / 20</span><span class="chip"><img class="sk-img" src="image/skills/python.svg" alt="" loading="lazy"> Python ORM</span><span class="chip"><img class="sk-img" src="image/skills/xml.svg" alt="" loading="lazy"> XML Views</span><span class="chip"><i class="fa-solid fa-file-code"></i> QWeb</span><span class="chip"><img class="sk-img" src="image/skills/owl.svg" alt="" loading="lazy"> OWL JS</span></div></div>
+            <div class="skill-box"><div class="skill-head"><span class="skill-ico"><i class="fa-solid fa-plug"></i></span><h4>Backend & APIs</h4></div><div class="skill-chips"><span class="chip"><i class="fa-solid fa-plug"></i> REST APIs</span><span class="chip"><img class="sk-img" src="image/skills/postman.svg" alt="" loading="lazy"> Postman</span><span class="chip"><img class="sk-img" src="image/skills/django.svg" alt="" loading="lazy"> Django</span><span class="chip"><img class="sk-img" src="image/skills/flask.svg" alt="" loading="lazy"> Flask</span><span class="chip"><img class="sk-img" src="image/skills/spring.svg" alt="" loading="lazy"> Java / Spring Boot</span></div></div>
+            <div class="skill-box"><div class="skill-head"><span class="skill-ico"><i class="fa-solid fa-database"></i></span><h4>Databases</h4></div><div class="skill-chips"><span class="chip"><img class="sk-img" src="image/skills/postgresql.svg" alt="" loading="lazy"> PostgreSQL</span><span class="chip"><img class="sk-img" src="image/skills/postgresql.svg" alt="" loading="lazy"> Advanced SQL</span></div></div>
+            <div class="skill-box"><div class="skill-head"><span class="skill-ico"><i class="fa-solid fa-laptop-code"></i></span><h4>Frontend</h4></div><div class="skill-chips"><span class="chip"><img class="sk-img" src="image/skills/javascript.svg" alt="" loading="lazy"> JavaScript</span><span class="chip"><img class="sk-img" src="image/skills/react.svg" alt="" loading="lazy"> React</span><span class="chip"><img class="sk-img" src="image/skills/html5.svg" alt="" loading="lazy"> HTML</span><span class="chip"><img class="sk-img" src="image/skills/css3.svg" alt="" loading="lazy"> CSS</span></div></div>
+            <div class="skill-box"><div class="skill-head"><span class="skill-ico"><i class="fa-solid fa-brain"></i></span><h4>AI & Tools</h4></div><div class="skill-chips"><span class="chip"><img class="sk-img" src="image/skills/pytorch.svg" alt="" loading="lazy"> Machine Learning</span><span class="chip"><img class="sk-img" src="image/skills/git.svg" alt="" loading="lazy"> Git</span><span class="chip"><img class="sk-img" src="image/skills/azure.svg" alt="" loading="lazy"> Azure basics</span></div></div>
         </div>
     </div>
 </section>
@@ -160,18 +497,37 @@
     <!-- Education Section -->
     <section id="education">
         <div style="text-align:center; margin-bottom:50px;"><h2>Education</h2></div>
-        <div class="grid-3">
-            <div class="card">
-                <span style="float:right; background:#dcfce7; color:#166534; padding:3px 12px; border-radius:20px; font-weight:700; font-size:0.75rem;">First Class</span>
-                <h4>2023 - 2024</h4>
-                <h3>BSc (Hons) Software Engineering</h3>
-                <p>Cardiff Metropolitan University: Focused on Computational Intelligence (Deep Learning), Analytics, and Advanced Java.</p>
+        <div class="edu-wrap">
+            <div class="edu-tabs">
+                <button class="edu-tab active" data-i="0"><span class="edu-ico"><i class="fa-solid fa-graduation-cap"></i></span><span><small>2023 - 2024</small><b>BSc (Hons) Software Engineering</b></span></button>
+                <button class="edu-tab" data-i="1"><span class="edu-ico"><i class="fa-solid fa-laptop-code"></i></span><span><small>2021 - 2023</small><b>HND Computing & Software Engineering</b></span></button>
+                <button class="edu-tab" data-i="2"><span class="edu-ico"><i class="fa-solid fa-award"></i></span><span><small>2021 - 2025</small><b>Diploma, Computer Software Engineering</b></span></button>
             </div>
-            <div class="card">
-                <span style="float:right; background:#dcfce7; color:#166534; padding:3px 12px; border-radius:20px; font-weight:700; font-size:0.75rem;">Distinction</span>
-                <h4>2022 - 2023</h4>
-                <h3>Software Engineering Certificate</h3>
-                <p>University of Moratuwa: Advanced Python (Django), Cloud Computing, and Database Management.</p>
+            <div class="edu-panels">
+                <div class="edu-panel active">
+                    <span class="edu-grade">First Class</span>
+                    <h3>BSc (Hons) Software Engineering</h3>
+                    <p class="edu-inst"><i class="fa-solid fa-building-columns"></i> Cardiff Metropolitan University (ICBT Campus) &middot; 2023 - 2024</p>
+                    <p class="edu-note">Awarded 20 Nov 2024, final mark 69%.</p>
+                    <h5><i class="fa-solid fa-book-open"></i> Modules</h5>
+                    <div class="edu-mods"><span style="animation-delay:0.06s">Advanced Programming</span><span style="animation-delay:0.12s">Professional and Ethical Issues in IT</span><span style="animation-delay:0.18s">Computational Intelligence</span><span style="animation-delay:0.24s">Analytics and Business Intelligence</span><span style="animation-delay:0.30s">Development Project</span></div>
+                </div>
+                <div class="edu-panel">
+                    <span class="edu-grade">Merit</span>
+                    <h3>HND Computing &amp; Software Engineering</h3>
+                    <p class="edu-inst"><i class="fa-solid fa-building-columns"></i> Cardiff Metropolitan University &middot; 2021 - 2023</p>
+                    <p class="edu-note">Higher National Diploma in Computing & Software Engineering.</p>
+                    <h5><i class="fa-solid fa-book-open"></i> Modules</h5>
+                    <div class="edu-mods"><span style="animation-delay:0.06s">Computer Networks</span><span style="animation-delay:0.12s">Computer Architecture</span><span style="animation-delay:0.18s">Fundamentals in Programming</span><span style="animation-delay:0.24s">Business Information Systems</span><span style="animation-delay:0.30s">System Analysis and Design</span><span style="animation-delay:0.36s">Database Design and Development</span><span style="animation-delay:0.42s">Object-Oriented Programming</span><span style="animation-delay:0.48s">Professional Practice</span><span style="animation-delay:0.54s">Web Application Development</span><span style="animation-delay:0.60s">Data Structures and Algorithms</span><span style="animation-delay:0.66s">Mobile Application Development</span><span style="animation-delay:0.72s">Project Management</span><span style="animation-delay:0.78s">Service-Oriented Computing</span><span style="animation-delay:0.84s">Business Analytics</span><span style="animation-delay:0.90s">Computing Project</span></div>
+                </div>
+                <div class="edu-panel">
+                    <span class="edu-grade">Merit</span>
+                    <h3>Diploma, Computer Software Engineering</h3>
+                    <p class="edu-inst"><i class="fa-solid fa-building-columns"></i> University of Moratuwa (Open Learning) &middot; 2021 - 2025</p>
+                    <p class="edu-note">Diploma completed through the Open Learning programme.</p>
+                    <h5><i class="fa-solid fa-book-open"></i> Modules</h5>
+                    <div class="edu-mods"><span style="animation-delay:0.06s">Front-End Web Development</span><span style="animation-delay:0.12s">Web Design for Beginners</span><span style="animation-delay:0.18s">Python for Beginners</span><span style="animation-delay:0.24s">Python Programming Advance</span><span style="animation-delay:0.30s">Introduction to Data Science</span><span style="animation-delay:0.36s">Project Management</span></div>
+                </div>
             </div>
         </div>
     </section>
@@ -179,59 +535,240 @@
     <!-- Experience Section -->
     <section id="experience" style="background:#f1f5f9; border-radius:60px;">
         <div style="text-align:center; margin-bottom:50px;"><h2>Career Experience</h2></div>
-        <div style="max-width: 900px; margin: 0 auto;">
-            <div class="timeline-item">
-                <h4>JAN 2026 - PRESENT</h4>
-                <h3>Software Engineer | Nerosoft Solutions</h3>
-                <p>Customizing Odoo v12-v19 modules. Developing Python backend logic, QWeb templates, and scalable API integrations for enterprise scalability.</p>
+        <div class="xp">
+            <div class="xp-item left xp-cur">
+                <span class="xp-dot"><i class="fa-solid fa-cubes"></i></span>
+                <div class="xp-side"><a class="xp-logo" href="https://nerosoftsolutions.com/" target="_blank" rel="noopener" title="Visit Nerosoft Solutions"><img src="image/nerosoft.png" alt="Nerosoft Solutions logo"></a><h4>Nerosoft Solutions</h4><p>Full-time</p><small><i class="fa-regular fa-clock"></i> JAN 2026 - PRESENT · 1 YR</small></div>
+                <div class="xp-card">
+                    <div class="xp-top"><span class="xp-date"><i class="fa-regular fa-calendar"></i> JAN 2026 - PRESENT · 1 YR</span><span class="xp-now"><i class="fa-solid fa-circle"></i> Current</span></div>
+                    <h3>Software Engineer</h3>
+                    <p class="xp-co"><i class="fa-solid fa-building"></i> Nerosoft Solutions <em>Full-time</em></p>
+                    <ul><li>Customising and extending Odoo modules (Sales, Purchase, Inventory, CRM, Website, Helpdesk, Accounting, Manufacturing, Project, Point of Sale, Human Resources and more).</li><li>Developing Python backend logic and ORM-based solutions.</li><li>Creating and modifying XML views, reports and QWeb templates.</li><li>Implementing business workflows, validations and automation.</li><li>Debugging, optimising and maintaining existing Odoo applications.</li><li>Integrating third-party services and APIs when required.</li><li>Collaborating with team members to analyse requirements and deliver scalable solutions.</li><li>Supporting deployment, testing and version control using Git.</li></ul>
+                    <div class="xp-tags"><span>Odoo 17–20</span><span>API Development</span><span>Python</span><span>ORM</span><span>XML</span><span>QWeb</span><span>OWL JS</span><span>REST APIs</span><span>PostgreSQL</span><span>Git</span></div>
+                </div>
             </div>
-            <div class="timeline-item">
-                <h4>JUL 2024 - JAN 2026</h4>
-                <h3>Associate Software Engineer | Nerosoft Solutions</h3>
-                <p>Odoo Engineer specializing in Python, XML, and AJAX. Delivered robust ERP solutions enhancing business operations for global clients.</p>
+            <div class="xp-item right">
+                <span class="xp-dot"><i class="fa-solid fa-code"></i></span>
+                <div class="xp-side"><a class="xp-logo" href="https://nerosoftsolutions.com/" target="_blank" rel="noopener" title="Visit Nerosoft Solutions"><img src="image/nerosoft.png" alt="Nerosoft Solutions logo"></a><h4>Nerosoft Solutions</h4><p>Full-time</p><small><i class="fa-regular fa-clock"></i> JUL 2024 - JAN 2026 · 1 YR 7 MOS</small></div>
+                <div class="xp-card">
+                    <div class="xp-top"><span class="xp-date"><i class="fa-regular fa-calendar"></i> JUL 2024 - JAN 2026 · 1 YR 7 MOS</span></div>
+                    <h3>Associate Software Engineer (Odoo Engineer | Python)</h3>
+                    <p class="xp-co"><i class="fa-solid fa-building"></i> Nerosoft Solutions <em>Full-time</em></p>
+                    <ul><li>A passionate, detail-oriented professional specialising in Odoo development, proficient in Python programming, XML and AJAX.</li><li>Experienced in API development, working with PostgreSQL and creating robust solutions for the software industry.</li><li>Dedicated to delivering innovative and efficient systems that enhance business operations.</li></ul>
+                    <div class="xp-tags"><span>Odoo</span><span>Python</span><span>XML</span><span>AJAX</span><span>API Development</span><span>PostgreSQL</span></div>
+                </div>
             </div>
-            <div class="timeline-item">
-                <h4>NOV 2023 - MAR 2024</h4>
-                <h3>Production Associate | OREL IT</h3>
-                <p>Applied analytical skills and team leadership in a fast-paced production environment at Galle.</p>
+            <div class="xp-item left">
+                <span class="xp-dot"><i class="fa-solid fa-seedling"></i></span>
+                <div class="xp-side"><a class="xp-logo" href="https://nerosoftsolutions.com/" target="_blank" rel="noopener" title="Visit Nerosoft Solutions"><img src="image/nerosoft.png" alt="Nerosoft Solutions logo"></a><h4>Nerosoft Solutions</h4><p>Internship</p><small><i class="fa-regular fa-clock"></i> MAR 2024 - JUL 2024 · 5 MOS</small></div>
+                <div class="xp-card">
+                    <div class="xp-top"><span class="xp-date"><i class="fa-regular fa-calendar"></i> MAR 2024 - JUL 2024 · 5 MOS</span></div>
+                    <h3>Software Engineer Intern (Odoo Engineer | Python)</h3>
+                    <p class="xp-co"><i class="fa-solid fa-building"></i> Nerosoft Solutions <em>Internship</em></p>
+                    <ul><li>Honed Python development skills, specialising in API development with Django and Flask.</li><li>Gained experience with the Odoo ERP platform, expanding knowledge of enterprise-level software solutions.</li><li>Used PostgreSQL to contribute to database management and optimisation, ensuring efficient data handling.</li><li>Used PyCharm as the primary development tool, streamlining the coding process and improving productivity.</li></ul>
+                    <div class="xp-tags"><span>Python</span><span>Django</span><span>Flask</span><span>Odoo ERP</span><span>PostgreSQL</span><span>PyCharm</span></div>
+                </div>
+            </div>
+            <div class="xp-item right">
+                <span class="xp-dot"><i class="fa-solid fa-industry"></i></span>
+                <div class="xp-side"><a class="xp-logo" href="https://orelit.com/" target="_blank" rel="noopener" title="Visit OREL IT"><img src="image/orel it.png" alt="OREL IT logo"></a><h4>OREL IT</h4><p>On-site</p><small><i class="fa-regular fa-clock"></i> NOV 2023 - MAR 2024</small></div>
+                <div class="xp-card">
+                    <div class="xp-top"><span class="xp-date"><i class="fa-regular fa-calendar"></i> NOV 2023 - MAR 2024</span></div>
+                    <h3>Production Associate</h3>
+                    <p class="xp-co"><i class="fa-solid fa-building"></i> OREL IT <em>On-site</em></p>
+                    <ul><li>On-site production work using analytical skills and team leadership.</li></ul>
+                    <div class="xp-tags"><span>Analytical skills</span><span>Team leadership</span></div>
+                </div>
+            </div>
+            <div class="xp-item left">
+                <span class="xp-dot"><i class="fa-solid fa-headset"></i></span>
+                <div class="xp-side"><a class="xp-logo" href="https://innodata.com/" target="_blank" rel="noopener" title="Visit Innodata Lanka"><img src="image/innodata.png" alt="Innodata Lanka logo"></a><h4>Innodata Lanka</h4><p>Remote contract</p><small><i class="fa-regular fa-clock"></i> MAY 2023 - JUL 2023</small></div>
+                <div class="xp-card">
+                    <div class="xp-top"><span class="xp-date"><i class="fa-regular fa-calendar"></i> MAY 2023 - JUL 2023</span></div>
+                    <h3>Production Associate</h3>
+                    <p class="xp-co"><i class="fa-solid fa-building"></i> Innodata Lanka <em>Remote contract</em></p>
+                    <ul><li>Remote contract role with problem solving and team leadership.</li></ul>
+                    <div class="xp-tags"><span>Problem solving</span><span>Team leadership</span></div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section (Integrated All 12+) -->
+    <!-- Projects Section -->
     <section id="projects">
-        <div style="text-align:center; margin-bottom:50px;"><h2>Featured Projects</h2></div>
-        <div class="grid-3">
-            <div class="card"><h3>Ocular Disease Recognition</h3><p style="font-size:0.85rem; color:var(--text-muted);">Diagnosis automation using ResNet50 PyTorch on ODIR dataset.</p></div>
-            <div class="card"><h3>Heart Disease Predictor</h3><p style="font-size:0.85rem; color:var(--text-muted);">Full-stack ML app (React/Flask) predicting heart health likelihood.</p></div>
-            <div class="card"><h3>Hotel Booking ERP</h3><p style="font-size:0.85rem; color:var(--text-muted);">Java-based management system with 280+ modules for billing.</p></div>
-            <div class="card"><h3>Lab Appointment System</h3><p style="font-size:0.85rem; color:var(--text-muted);">Spring Boot & MongoDB API infrastructure with Java testing.</p></div>
-            <div class="card"><h3>Train Booking Website</h3><p style="font-size:0.85rem; color:var(--text-muted);">Python & MySQL based software with 360+ unique features.</p></div>
-            <div class="card"><h3>SalesTrackPro</h3><p style="font-size:0.85rem; color:var(--text-muted);">Odoo inventory and sales management custom integration.</p></div>
+        <div style="text-align:center; margin-bottom:50px;"><h2>Featured Projects</h2><p class="pj-lead">Odoo solutions first: dashboards, integrations, custom modules and reporting</p></div>
+        <div class="pjc">
+            <button class="pjc-btn pjc-prev" aria-label="Previous projects"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="pjc-view"><div class="pjc-track">
+            <div class="card pj"><div class="pj-img"><img src="image/proj-inventory.svg" alt="Odoo Inventory Dashboard" loading="lazy"><span class="pj-ico"><i class="fa-solid fa-boxes-stacked"></i></span></div><h3>Odoo Inventory Dashboard</h3><p>OWL dashboard for stock levels, movements and reorder alerts.</p><div class="xp-tags"><span>Odoo</span><span>OWL JS</span><span>Python</span></div></div>
+            <div class="card pj"><div class="pj-img"><img src="image/proj-employee.svg" alt="Odoo Employee Dashboard" loading="lazy"><span class="pj-ico"><i class="fa-solid fa-users"></i></span></div><h3>Odoo Employee Dashboard</h3><p>HR dashboard for headcount, attendance and employee insights.</p><div class="xp-tags"><span>Odoo</span><span>OWL JS</span><span>HR</span></div></div>
+            <div class="card pj"><div class="pj-img"><img src="image/proj-warehouse.svg" alt="Odoo Warehouse Dashboard" loading="lazy"><span class="pj-ico"><i class="fa-solid fa-warehouse"></i></span></div><h3>Odoo Warehouse Dashboard</h3><p>Warehouse operations view: locations, transfers and stock on hand.</p><div class="xp-tags"><span>Odoo</span><span>OWL JS</span><span>Warehouse</span></div></div>
+            <div class="card pj"><div class="pj-img"><img src="image/proj-procurement.svg" alt="Odoo Procurement Dashboard" loading="lazy"><span class="pj-ico"><i class="fa-solid fa-cart-flatbed"></i></span></div><h3>Odoo Procurement Dashboard</h3><p>Purchase orders, suppliers and spend analytics in one place.</p><div class="xp-tags"><span>Odoo</span><span>Purchase</span><span>Analytics</span></div></div>
+            <div class="card pj"><div class="pj-img"><img src="image/proj-sms.svg" alt="SMS Integration (Dialog)" loading="lazy"><span class="pj-ico"><i class="fa-solid fa-comment-sms"></i></span></div><h3>SMS Integration (Dialog)</h3><p>Send automatic SMS notifications from Odoo through the Dialog SMS gateway.</p><div class="xp-tags"><span>Odoo</span><span>Dialog</span><span>REST API</span></div></div>
+            <div class="card pj"><div class="pj-img"><img src="image/proj-bank.svg" alt="Bank &amp; Payment API Integrations" loading="lazy"><span class="pj-ico"><i class="fa-solid fa-building-columns"></i></span></div><h3>Bank &amp; Payment API Integrations</h3><p>Payment gateway and bank API integrations with Linkly, MyFatoorah, Sampath Bank and Commercial Bank.</p><div class="xp-tags"><span>Linkly</span><span>MyFatoorah</span><span>Sampath</span><span>Commercial</span></div></div>
+            <div class="card pj"><div class="pj-img"><img src="image/proj-daraz.svg" alt="Daraz Integration" loading="lazy"><span class="pj-ico"><i class="fa-solid fa-bag-shopping"></i></span></div><h3>Daraz Integration</h3><p>Marketplace integration connecting Daraz orders and products with Odoo.</p><div class="xp-tags"><span>Odoo</span><span>Daraz API</span><span>Python</span></div></div>
+            <div class="card pj"><div class="pj-img"><img src="image/proj-modules.svg" alt="Custom Odoo Modules" loading="lazy"><span class="pj-ico"><i class="fa-solid fa-puzzle-piece"></i></span></div><h3>Custom Odoo Modules</h3><p>Tailor-made modules: Python models, XML views, workflows and automation.</p><div class="xp-tags"><span>Python</span><span>XML</span><span>ORM</span></div></div>
+            <div class="card pj"><div class="pj-img"><img src="image/proj-reporting.svg" alt="Odoo Reporting" loading="lazy"><span class="pj-ico"><i class="fa-solid fa-chart-pie"></i></span></div><h3>Odoo Reporting</h3><p>Custom QWeb PDF reports, document layouts, pivot views and business analytics.</p><div class="xp-tags"><span>QWeb</span><span>PDF</span><span>Analytics</span></div></div>
+        </div></div>
+            <button class="pjc-btn pjc-next" aria-label="Next projects"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
+        <div class="pjc-dots"></div>
+        <div class="pjc-bar"><span></span></div>
+        <h3 class="pj-sub">More Projects</h3>
+        <div class="pjc">
+            <button class="pjc-btn pjc-prev" aria-label="Previous projects"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="pjc-view"><div class="pjc-track">
+            <div class="card pj"><div class="pj-img"><div class="pj-ph" style="background:linear-gradient(135deg,#ef4444,#8b5cf6)"><i class="fa-solid fa-heart-pulse"></i></div><span class="pj-ico"><i class="fa-solid fa-heart-pulse"></i></span></div><h3>Heart Disease Prediction</h3><p>Full-stack ML web app that predicts heart-disease risk from 13 clinical features with 4 models (Logistic Regression, Decision Tree, Random Forest, XGBoost). Predictions are saved to Firebase Firestore. React, Flask, Firebase.</p><div class="xp-tags"><span>React</span><span>Flask</span><span>XGBoost</span><span>Firebase</span></div></div>
+            <div class="card pj"><div class="pj-img"><div class="pj-ph" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)"><i class="fa-solid fa-eye"></i></div><span class="pj-ico"><i class="fa-solid fa-eye"></i></span></div><h3>EyeCare: Ocular Disease Recognition</h3><p>Detects and classifies cataract, glaucoma and diabetic retinopathy from fundus images with ResNet50, VGG-19 and Vision Transformer on the ODIR dataset. Flask web app with patient details, payment and downloadable reports.</p><div class="xp-tags"><span>PyTorch</span><span>ResNet50</span><span>Flask</span><span>MongoDB</span></div></div>
+            <div class="card pj"><div class="pj-img"><img src="image/proj-isic.jpg" alt="ISIC Skin Cancer Detection" loading="lazy"><span class="pj-ico"><i class="fa-solid fa-user-doctor"></i></span></div><h3>ISIC Skin Cancer Detection</h3><p>Deep-learning classifier for malignant vs benign skin lesions using ResNet50 in PyTorch, with EDA notebooks and a Flask web app.</p><div class="xp-tags"><span>ResNet50</span><span>PyTorch</span><span>Flask</span><span>Kaggle</span></div></div>
+            <div class="card pj"><div class="pj-img"><div class="pj-ph" style="background:linear-gradient(135deg,#10b981,#3b82f6)"><i class="fa-solid fa-dna"></i></div><span class="pj-ico"><i class="fa-solid fa-dna"></i></span></div><h3>3D Animation Project</h3><p>3D DNA helix visualisation with colour coding, dark mode and interactive animation controls.</p><div class="xp-tags"><span>Python</span><span>Matplotlib</span><span>Plotly</span></div></div>
+            <div class="card pj"><div class="pj-img"><div class="pj-ph" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><i class="fa-solid fa-train"></i></div><span class="pj-ico"><i class="fa-solid fa-train"></i></span></div><h3>Online Railway Reservation System</h3><p>Ticket booking platform with admin and station-staff roles, train schedules, pricing, reports and analytics. PHP, MySQL, JavaScript.</p><div class="xp-tags"><span>PHP</span><span>MySQL</span><span>JavaScript</span><span>HTML/CSS</span></div></div>
+            <div class="card pj"><div class="pj-img"><div class="pj-ph" style="background:linear-gradient(135deg,#6366f1,#ec4899)"><i class="fa-solid fa-store"></i></div><span class="pj-ico"><i class="fa-solid fa-store"></i></span></div><h3>LGJ Supercenter Store Management</h3><p>Java and MySQL system for inventory, billing, supplier management, returns and role-based access (Admin, Buyer, Store Manager, Supplier).</p><div class="xp-tags"><span>Java</span><span>MySQL</span><span>NetBeans</span><span>iTextPDF</span></div></div>
+            <div class="card pj"><div class="pj-img"><div class="pj-ph" style="background:linear-gradient(135deg,#8b5cf6,#06b6d4)"><i class="fa-solid fa-basket-shopping"></i></div><span class="pj-ico"><i class="fa-solid fa-basket-shopping"></i></span></div><h3>ModernQuickMart Stock Management</h3><p>HND final-year Java and MySQL system: real-time inventory, billing, suppliers, invoices and role-based access.</p><div class="xp-tags"><span>Java</span><span>MySQL</span></div></div>
+            <div class="card pj"><div class="pj-img"><div class="pj-ph" style="background:linear-gradient(135deg,#14b8a6,#6366f1)"><i class="fa-solid fa-chart-line"></i></div><span class="pj-ico"><i class="fa-solid fa-chart-line"></i></span></div><h3>SalesTrackPro</h3><p>Customer and item registration with date-range sales reports. PHP, MySQL, JavaScript.</p><div class="xp-tags"><span>PHP</span><span>MySQL</span><span>JavaScript</span></div></div>
+            <div class="card pj"><div class="pj-img"><div class="pj-ph" style="background:linear-gradient(135deg,#22c55e,#0ea5e9)"><i class="fa-solid fa-flask-vial"></i></div><span class="pj-ico"><i class="fa-solid fa-flask-vial"></i></span></div><h3>Lab Appointment System</h3><p>Manages doctors, technicians and patients. Spring Boot and MongoDB.</p><div class="xp-tags"><span>Spring Boot</span><span>MongoDB</span></div></div>
+            <div class="card pj"><div class="pj-img"><div class="pj-ph" style="background:linear-gradient(135deg,#f97316,#a855f7)"><i class="fa-solid fa-user-graduate"></i></div><span class="pj-ico"><i class="fa-solid fa-user-graduate"></i></span></div><h3>Student Management System</h3><p>Python GUI app to add, update, delete and search student records.</p><div class="xp-tags"><span>Python</span><span>GUI</span></div></div>
+            <div class="card pj"><div class="pj-img"><div class="pj-ph" style="background:linear-gradient(135deg,#ec4899,#f59e0b)"><i class="fa-solid fa-mobile-screen"></i></div><span class="pj-ico"><i class="fa-solid fa-mobile-screen"></i></span></div><h3>Cupcake Shop Mobile App</h3><p>Android app with authentication, orders, inventory, payments and push notifications. Java, Firebase.</p><div class="xp-tags"><span>Java</span><span>Firebase</span><span>Android</span></div></div>
+            <div class="card pj"><div class="pj-img"><div class="pj-ph" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6)"><i class="fa-solid fa-hospital"></i></div><span class="pj-ico"><i class="fa-solid fa-hospital"></i></span></div><h3>Hospital Management Website</h3><p>Web platform for managing hospital operations, staff and patients. PHP, HTML, MySQL.</p><div class="xp-tags"><span>PHP</span><span>HTML</span><span>MySQL</span></div></div>
+        </div></div>
+            <button class="pjc-btn pjc-next" aria-label="Next projects"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="pjc-dots"></div>
+        <div class="pjc-bar"><span></span></div>
+        <p style="text-align:center; margin-top:40px;"><a class="btn-gh" href="https://github.com/Aselagayan-github?tab=repositories" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> See all repositories on GitHub <i class="fa-solid fa-arrow-right"></i></a></p>
     </section>
 
     <!-- Certs Section -->
-    <section id="certs" style="background:#f1f5f9; border-radius:60px;">
-        <div style="text-align:center; margin-bottom:50px;"><h2>Licenses & Certifications</h2></div>
-        <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
-            <div class="card" style="padding:15px; display:flex; align-items:center; gap:10px;"><i class="fab fa-hackerrank"></i><strong>Software Engineer</strong></div>
-            <div class="card" style="padding:15px; display:flex; align-items:center; gap:10px;"><i class="fab fa-hp"></i><strong>AI for Beginners</strong></div>
-            <div class="card" style="padding:15px; display:flex; align-items:center; gap:10px;"><i class="fas fa-server"></i><strong>Server-side Web</strong></div>
-            <div class="card" style="padding:15px; display:flex; align-items:center; gap:10px;"><i class="fab fa-react"></i><strong>Frontend React</strong></div>
-            <div class="card" style="padding:15px; display:flex; align-items:center; gap:10px;"><i class="fab fa-python"></i><strong>Python Advanced</strong></div>
-            <div class="card" style="padding:15px; display:flex; align-items:center; gap:10px;"><i class="fab fa-java"></i><strong>Java Professional</strong></div>
+    <section id="certs" class="cc-sec" style="border-radius:60px;"><div class="cc-orb o1"></div><div class="cc-orb o2"></div><div class="cc-orb o3"></div>
+        <div style="text-align:center; margin-bottom:30px; position:relative;"><span class="cc-eyebrow"><i class="fa-solid fa-award"></i> Verified Credentials</span><h2>Licenses &amp; Certifications</h2>
+            <p class="pj-lead">Verified credentials in Odoo, databases, AI, web and programming</p></div>
+        <div class="cc-stats">
+            <div><i class="fa-solid fa-certificate"></i><b data-n="30" data-s="+">0</b><span>Credentials</span></div>
+            <div><i class="fa-solid fa-building-columns"></i><b data-n="9">0</b><span>Issuers</span></div>
+            <div><i class="fa-solid fa-trophy"></i><b data-n="2">0</b><span>With Distinction</span></div>
+            <div><i class="fa-solid fa-bullseye"></i><b data-n="100" data-s="%">0</b><span>Top Score</span></div>
+        </div>
+        <div class="cc-marq"><div class="cc-track"><span>Science of Apps</span><span>HackerRank</span><span>Microsoft Learn</span><span>University of Moratuwa</span><span>Odoo SA</span><span>Postman</span><span>freeCodeCamp</span><span>HP LIFE</span><span>Great Learning</span><span>Science of Apps</span><span>HackerRank</span><span>Microsoft Learn</span><span>University of Moratuwa</span><span>Odoo SA</span><span>Postman</span><span>freeCodeCamp</span><span>HP LIFE</span><span>Great Learning</span></div></div>
+        <div class="cc-filter">
+            <button class="on" data-f="all">All</button>
+            <button data-f="data"><i class="fa-solid fa-database"></i> Odoo &amp; Data</button>
+            <button data-f="ai"><i class="fa-solid fa-robot"></i> AI</button>
+            <button data-f="web"><i class="fa-solid fa-globe"></i> Web</button>
+            <button data-f="api"><i class="fa-solid fa-plug"></i> API</button>
+            <button data-f="prog"><i class="fa-solid fa-code"></i> Programming</button>
+        </div>
+        <div class="ccp" id="ccp">
+            <button class="pjc-btn pjc-prev" aria-label="Previous certificates"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="ccp-view"><div class="ccp-track"></div></div>
+            <button class="pjc-btn pjc-next" aria-label="Next certificates"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="pjc-dots ccp-dots"></div>
+        <div class="pjc-bar"><span></span></div>
+        <div class="cc-grid" id="ccHold" style="display:none">
+            <div class="cc" data-cat="prog" data-src="image/certifiate of software engineer.png" data-title="Software Engineer" data-iss="HackerRank · Apr 2026">
+                <div class="cc-img"><img src="image/certifiate of software engineer.png" alt="Software Engineer certificate" loading="lazy"><span class="cc-rib blue"><i class="fa-solid fa-medal"></i> Latest</span><span class="cc-ico"><i class="fa-solid fa-code"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>Software Engineer</h4><p><i class="fa-solid fa-building-columns"></i> HackerRank</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> Apr 2026</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>Problem Solving</span><span>Software Engineering</span></div></div>
+            </div>
+            <div class="cc" data-cat="data" data-src="image/posgresql.png" data-title="PostgreSQL · With Distinction" data-iss="Science of Apps · Dec 2026">
+                <div class="cc-img"><img src="image/posgresql.png" alt="PostgreSQL · With Distinction certificate" loading="lazy"><span class="cc-rib gold"><i class="fa-solid fa-crown"></i> Distinction · Top 1%</span><span class="cc-ico"><i class="fa-solid fa-database"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>PostgreSQL · With Distinction</h4><p><i class="fa-solid fa-building-columns"></i> Science of Apps</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> Dec 2026</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>PostgreSQL</span><span>100% Score</span></div></div>
+            </div>
+            <div class="cc" data-cat="data" data-src="image/Science-of-Apps-PostgreSQL-Score-Card-SOA-POST-CJ8A-K4RP.png" data-title="PostgreSQL Score Card" data-iss="Science of Apps · Dec 2026">
+                <div class="cc-img"><img src="image/Science-of-Apps-PostgreSQL-Score-Card-SOA-POST-CJ8A-K4RP.png" alt="PostgreSQL Score Card certificate" loading="lazy"><span class="cc-rib gold"><i class="fa-solid fa-star"></i> 100% Score</span><span class="cc-ico"><i class="fa-solid fa-chart-line"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>PostgreSQL Score Card</h4><p><i class="fa-solid fa-building-columns"></i> Science of Apps</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> Dec 2026</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>PostgreSQL</span><span>Top 1%</span></div></div>
+            </div>
+            <div class="cc" data-cat="ai" data-src="image/pomt engineering.png" data-title="Certified Prompt Engineer" data-iss="Science of Apps · Dec 2026">
+                <div class="cc-img"><img src="image/pomt engineering.png" alt="Certified Prompt Engineer certificate" loading="lazy"><span class="cc-rib gold"><i class="fa-solid fa-crown"></i> Distinction · Top 1%</span><span class="cc-ico"><i class="fa-solid fa-robot"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>Certified Prompt Engineer</h4><p><i class="fa-solid fa-building-columns"></i> Science of Apps</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> Dec 2026</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>Prompt Engineering</span><span>AI</span></div></div>
+            </div>
+            <div class="cc" data-cat="ai" data-src="image/Science-of-Apps-Certified-Prompt-Engineer-Score-Card-SOA-PE-S4MS-DMPE.png" data-title="Prompt Engineer Score Card" data-iss="Science of Apps · Dec 2026">
+                <div class="cc-img"><img src="image/Science-of-Apps-Certified-Prompt-Engineer-Score-Card-SOA-PE-S4MS-DMPE.png" alt="Prompt Engineer Score Card certificate" loading="lazy"><span class="cc-rib gold"><i class="fa-solid fa-star"></i> 100% Score</span><span class="cc-ico"><i class="fa-solid fa-chart-line"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>Prompt Engineer Score Card</h4><p><i class="fa-solid fa-building-columns"></i> Science of Apps</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> Dec 2026</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>Prompt Engineering</span><span>Score Card</span></div></div>
+            </div>
+            <div class="cc" data-cat="data" data-src="image/SQL advance.png" data-title="SQL (Advanced)" data-iss="HackerRank · Dec 2026">
+                <div class="cc-img"><img src="image/SQL advance.png" alt="SQL (Advanced) certificate" loading="lazy"><span class="cc-ico"><i class="fa-solid fa-database"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>SQL (Advanced)</h4><p><i class="fa-solid fa-building-columns"></i> HackerRank</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> Dec 2026</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>SQL</span><span>Advanced</span></div></div>
+            </div>
+            <div class="cc" data-cat="api" data-src="image/Rest api hackerrank.png" data-title="REST API (Intermediate)" data-iss="HackerRank · Dec 2026">
+                <div class="cc-img"><img src="image/Rest api hackerrank.png" alt="REST API (Intermediate) certificate" loading="lazy"><span class="cc-ico"><i class="fa-solid fa-plug"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>REST API (Intermediate)</h4><p><i class="fa-solid fa-building-columns"></i> HackerRank</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> Dec 2026</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>REST API</span><span>Integration</span></div></div>
+            </div>
+            <div class="cc" data-cat="data" data-src="image/odoo sample terst.png" data-title="Odoo Functional (Sample Test)" data-iss="Odoo SA · Sep 2026">
+                <div class="cc-img"><img src="image/odoo sample terst.png" alt="Odoo Functional (Sample Test) certificate" loading="lazy"><span class="cc-ico"><i class="fa-solid fa-cubes"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>Odoo Functional (Sample Test)</h4><p><i class="fa-solid fa-building-columns"></i> Odoo SA</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> Sep 2026</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>Odoo</span><span>Functional</span></div></div>
+            </div>
+            <div class="cc" data-cat="ai" data-src="image/HP AI.png" data-title="AI for Beginners" data-iss="HP LIFE / UNIDO · May 2025">
+                <div class="cc-img"><img src="image/HP AI.png" alt="AI for Beginners certificate" loading="lazy"><span class="cc-ico"><i class="fa-solid fa-brain"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>AI for Beginners</h4><p><i class="fa-solid fa-building-columns"></i> HP LIFE / UNIDO</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> May 2025</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>AI</span><span>Fundamentals</span></div></div>
+            </div>
+            <div class="cc" data-cat="web" data-src="image/serverside web programming.png" data-title="Server-side Web Programming" data-iss="University of Moratuwa · Dec 2024">
+                <div class="cc-img"><img src="image/serverside web programming.png" alt="Server-side Web Programming certificate" loading="lazy"><span class="cc-ico"><i class="fa-solid fa-server"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>Server-side Web Programming</h4><p><i class="fa-solid fa-building-columns"></i> University of Moratuwa</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> Dec 2024</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>Server-side</span><span>Web</span></div></div>
+            </div>
+            <div class="cc" data-cat="web" data-src="image/front end web development.png" data-title="Front-End Web Development" data-iss="University of Moratuwa · 2024">
+                <div class="cc-img"><img src="image/front end web development.png" alt="Front-End Web Development certificate" loading="lazy"><span class="cc-ico"><i class="fa-solid fa-laptop-code"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>Front-End Web Development</h4><p><i class="fa-solid fa-building-columns"></i> University of Moratuwa</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> 2024</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>HTML/CSS/JS</span><span>Front-End</span></div></div>
+            </div>
+            <div class="cc" data-cat="web" data-src="image/web design for beginners.png" data-title="Web Design for Beginners" data-iss="University of Moratuwa · 2024">
+                <div class="cc-img"><img src="image/web design for beginners.png" alt="Web Design for Beginners certificate" loading="lazy"><span class="cc-ico"><i class="fa-solid fa-pen-ruler"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>Web Design for Beginners</h4><p><i class="fa-solid fa-building-columns"></i> University of Moratuwa</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> 2024</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>Web Design</span><span>Beginner</span></div></div>
+            </div>
+            <div class="cc" data-cat="api" data-src="image/postman cerificate.PNG" data-title="Postman API Fundamentals Student Expert" data-iss="Postman · Mar 2024">
+                <div class="cc-img"><img src="image/postman cerificate.PNG" alt="Postman API Fundamentals Student Expert certificate" loading="lazy"><span class="cc-ico"><i class="fa-solid fa-paper-plane"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>Postman API Fundamentals Student Expert</h4><p><i class="fa-solid fa-building-columns"></i> Postman</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> Mar 2024</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>Postman</span><span>API</span></div></div>
+            </div>
+            <div class="cc" data-cat="prog" data-src="image/python programming advance.png" data-title="Python Programming (Advanced)" data-iss="University of Moratuwa · 2023">
+                <div class="cc-img"><img src="image/python programming advance.png" alt="Python Programming (Advanced) certificate" loading="lazy"><span class="cc-ico"><i class="fa-brands fa-python"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>Python Programming (Advanced)</h4><p><i class="fa-solid fa-building-columns"></i> University of Moratuwa</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> 2023</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>Python</span><span>Advanced</span></div></div>
+            </div>
+            <div class="cc" data-cat="prog" data-src="image/python for beggineer.png" data-title="Python for Beginners" data-iss="University of Moratuwa · 2023">
+                <div class="cc-img"><img src="image/python for beggineer.png" alt="Python for Beginners certificate" loading="lazy"><span class="cc-ico"><i class="fa-brands fa-python"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>Python for Beginners</h4><p><i class="fa-solid fa-building-columns"></i> University of Moratuwa</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> 2023</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>Python</span><span>Beginner</span></div></div>
+            </div>
+            <div class="cc" data-cat="prog" data-src="image/Flutter for Begginerrs.png" data-title="Flutter for Beginners" data-iss="Great Learning · Sep 2024">
+                <div class="cc-img"><img src="image/Flutter for Begginerrs.png" alt="Flutter for Beginners certificate" loading="lazy"><span class="cc-ico"><i class="fa-solid fa-mobile-screen"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>Flutter for Beginners</h4><p><i class="fa-solid fa-building-columns"></i> Great Learning</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> Sep 2024</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>Flutter</span><span>Mobile</span></div></div>
+            </div>
+            <div class="cc" data-cat="web" data-src="image/front end developer react.png" data-title="Frontend Developer (React)" data-iss="HackerRank · Dec 2024">
+                <div class="cc-img"><img src="image/front end developer react.png" alt="Frontend Developer (React) certificate" loading="lazy"><span class="cc-ico"><i class="fa-brands fa-react"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>Frontend Developer (React)</h4><p><i class="fa-solid fa-building-columns"></i> HackerRank</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> Dec 2024</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>React</span><span>Front-End</span></div></div>
+            </div>
+            <div class="cc" data-cat="prog" data-src="image/Java Basic.png" data-title="Java (Basic)" data-iss="HackerRank · Oct 2023">
+                <div class="cc-img"><img src="image/Java Basic.png" alt="Java (Basic) certificate" loading="lazy"><span class="cc-ico"><i class="fa-brands fa-java"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>Java (Basic)</h4><p><i class="fa-solid fa-building-columns"></i> HackerRank</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> Oct 2023</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>Java</span><span>Basics</span></div></div>
+            </div>
+            <div class="cc" data-cat="data" data-src="image/Data Visualiation free code camp.png" data-title="Data Visualization" data-iss="freeCodeCamp · Nov 2024">
+                <div class="cc-img"><img src="image/Data Visualiation free code camp.png" alt="Data Visualization certificate" loading="lazy"><span class="cc-ico"><i class="fa-solid fa-chart-bar"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View certificate</span></div>
+                <div class="cc-body"><h4>Data Visualization</h4><p><i class="fa-solid fa-building-columns"></i> freeCodeCamp</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> Nov 2024</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>Data Visualization</span><span>Charts</span></div></div>
+            </div>
+            <div class="cc" data-cat="data" data-src="image/azure-badges.png" data-title="Microsoft Azure Fundamentals Badges (11)" data-iss="Microsoft Learn · 9 Nov 2024">
+                <div class="cc-img"><img src="image/azure-badges.png" alt="Microsoft Azure badges" loading="lazy"><span class="cc-rib blue"><i class="fa-solid fa-layer-group"></i> 11 Badges</span><span class="cc-ico"><i class="fa-brands fa-microsoft"></i></span><span class="cc-view"><i class="fa-solid fa-magnifying-glass-plus"></i> View all 11 badges</span></div>
+                <div class="cc-body"><h4>Microsoft Azure Badges (11)</h4><p><i class="fa-solid fa-building-columns"></i> Microsoft Learn</p><div class="cc-meta"><span class="cc-date"><i class="fa-regular fa-calendar"></i> 9 Nov 2024</span><span class="cc-ok"><i class="fa-solid fa-circle-check"></i> Verified</span></div><div class="xp-tags"><span>Azure</span><span>Cloud</span><span>Well-Architected</span></div></div>
+            </div>
         </div>
     </section>
 
+    <div class="cc-lb" id="ccLb"><button class="cc-x" aria-label="Close">&times;</button><button class="cc-nav cc-prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button><figure><img id="ccLbImg" alt=""><figcaption id="ccLbCap"></figcaption></figure><button class="cc-nav cc-next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button></div>
+
     <!-- Services Section -->
-    <section id="services">
-        <div style="text-align:center; margin-bottom:50px;"><h2>Expert Services</h2></div>
-        <div class="grid-3">
-            <div class="card"><i class="fas fa-cubes"></i><h3>Odoo Dev</h3><p>V12-V19 Migration, Custom Module architecture, and ERP consulting.</p></div>
-            <div class="card"><i class="fab fa-python"></i><h3>AI & Python</h3><p>Deep Learning models, PyTorch integration, and custom automation scripts.</p></div>
-            <div class="card"><i class="fas fa-mobile-alt"></i><h3>Mobile Apps</h3><p>Flutter & Android Studio development with robust Firebase backends.</p></div>
+    <section id="services" class="sv-sec">
+        <span class="sv-orb o1"></span><span class="sv-orb o2"></span>
+        <div class="sv-head"><span class="sv-eye"><i class="fa-solid fa-wand-magic-sparkles"></i> What I Do</span><h2>Expert Services</h2><p class="sv-lead">Odoo-first solutions, from custom modules and dashboards to integrations, AI and web apps.</p></div>
+        <div class="sv-grid">
+            <div class="sv-card" style="--d:90ms"><span class="sv-num">01</span><div class="sv-ic"><i class="fas fa-cubes"></i></div><h3>Odoo Development</h3><p>Custom modules and workflows built on Odoo 17–20, tailored to how your business really runs.</p><ul><li><i class="fa-solid fa-check"></i>Custom modules &amp; ORM logic</li><li><i class="fa-solid fa-check"></i>XML views, wizards &amp; security rules</li><li><i class="fa-solid fa-check"></i>QWeb PDF reports &amp; documents</li><li><i class="fa-solid fa-check"></i>Automated actions &amp; workflows</li></ul><div class="sv-tags"><span>Odoo</span><span>Python</span><span>XML</span><span>QWeb</span></div><a href="#contact" class="sv-more">Discuss this <i class="fa-solid fa-arrow-right"></i></a></div>
+            <div class="sv-card" style="--d:180ms"><span class="sv-num">02</span><div class="sv-ic"><i class="fas fa-chart-line"></i></div><h3>OWL Dashboards &amp; Reporting</h3><p>Live dashboards and reports that turn raw Odoo data into decisions you can act on.</p><ul><li><i class="fa-solid fa-check"></i>OWL JS dashboards &amp; KPI tiles</li><li><i class="fa-solid fa-check"></i>Charts, filters &amp; drill-downs</li><li><i class="fa-solid fa-check"></i>Pivot, graph &amp; SQL reports</li><li><i class="fa-solid fa-check"></i>Excel &amp; PDF exports</li></ul><div class="sv-tags"><span>OWL</span><span>JavaScript</span><span>SQL</span><span>Charts</span></div><a href="#contact" class="sv-more">Discuss this <i class="fa-solid fa-arrow-right"></i></a></div>
+            <div class="sv-card" style="--d:270ms"><span class="sv-num">03</span><div class="sv-ic"><i class="fas fa-plug"></i></div><h3>API Integration</h3><p>Secure REST integrations that connect Odoo with payment, logistics, CRM and other third-party systems.</p><ul><li><i class="fa-solid fa-check"></i>REST API design &amp; development</li><li><i class="fa-solid fa-check"></i>Third-party &amp; webhook integrations</li><li><i class="fa-solid fa-check"></i>Authentication &amp; error handling</li><li><i class="fa-solid fa-check"></i>Postman-tested documentation</li></ul><div class="sv-tags"><span>REST</span><span>Django</span><span>Flask</span><span>Postman</span></div><a href="#contact" class="sv-more">Discuss this <i class="fa-solid fa-arrow-right"></i></a></div>
+            <div class="sv-card" style="--d:360ms"><span class="sv-num">04</span><div class="sv-ic"><i class="fas fa-globe"></i></div><h3>Odoo Websites &amp; eCommerce</h3><p>Dynamic Odoo website pages, snippets and storefront features that look sharp and convert.</p><ul><li><i class="fa-solid fa-check"></i>QWeb templates &amp; custom snippets</li><li><i class="fa-solid fa-check"></i>Dynamic pages &amp; forms</li><li><i class="fa-solid fa-check"></i>Responsive HTML/CSS/JS</li><li><i class="fa-solid fa-check"></i>eCommerce customisation</li></ul><div class="sv-tags"><span>QWeb</span><span>HTML</span><span>CSS</span><span>JS</span></div><a href="#contact" class="sv-more">Discuss this <i class="fa-solid fa-arrow-right"></i></a></div>
+            <div class="sv-card" style="--d:450ms"><span class="sv-num">05</span><div class="sv-ic"><i class="fas fa-robot"></i></div><h3>AI &amp; Automation</h3><p>Machine-learning and scripting that remove repetitive work and add intelligence to your systems.</p><ul><li><i class="fa-solid fa-check"></i>ML models with PyTorch</li><li><i class="fa-solid fa-check"></i>Prompt engineering &amp; AI workflows</li><li><i class="fa-solid fa-check"></i>Python automation scripts</li><li><i class="fa-solid fa-check"></i>Data cleaning &amp; analysis</li></ul><div class="sv-tags"><span>Python</span><span>PyTorch</span><span>AI</span><span>Pandas</span></div><a href="#contact" class="sv-more">Discuss this <i class="fa-solid fa-arrow-right"></i></a></div>
+            <div class="sv-card" style="--d:540ms"><span class="sv-num">06</span><div class="sv-ic"><i class="fas fa-database"></i></div><h3>Database &amp; Web Apps</h3><p>Reliable PostgreSQL back-ends and modern Flask or React web apps, built to scale.</p><ul><li><i class="fa-solid fa-check"></i>PostgreSQL design &amp; tuning</li><li><i class="fa-solid fa-check"></i>Advanced SQL queries</li><li><i class="fa-solid fa-check"></i>Flask &amp; React applications</li><li><i class="fa-solid fa-check"></i>Deployment &amp; Git workflow</li></ul><div class="sv-tags"><span>PostgreSQL</span><span>Flask</span><span>React</span><span>Git</span></div><a href="#contact" class="sv-more">Discuss this <i class="fa-solid fa-arrow-right"></i></a></div>
         </div>
+        <div class="sv-proc"><h3>How I Work</h3><div class="sv-steps">
+            <div class="sv-step"><div class="sv-sn"><i class="fas fa-comments"></i></div><b>1. Discover</b><span>Understand your process and goals.</span></div>
+            <div class="sv-step"><div class="sv-sn"><i class="fas fa-pen-ruler"></i></div><b>2. Design</b><span>Plan models, views and flows.</span></div>
+            <div class="sv-step"><div class="sv-sn"><i class="fas fa-code"></i></div><b>3. Build</b><span>Develop, test and review code.</span></div>
+            <div class="sv-step"><div class="sv-sn"><i class="fas fa-rocket"></i></div><b>4. Deliver</b><span>Deploy, document and support.</span></div>
+        </div></div>
+        <div class="sv-cta"><div><h3>Have an Odoo or integration project?</h3><p>Let's talk about what you need.</p></div><a href="#contact" class="sv-btn">Get in touch <i class="fa-solid fa-paper-plane"></i></a></div>
     </section>
 
     <!-- Contact Section -->
@@ -239,14 +776,15 @@
         <div class="card" style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding: 60px;">
             <div>
                 <h2>Contact Me</h2>
-                <p style="margin:20px 0;">Available for consulting, AI integration, and full-stack enterprise development.</p>
-                <div style="margin-bottom:15px;"><i class="fas fa-envelope"></i> aselagayan1010@gmail.com</div>
-                <div><i class="fas fa-phone"></i> 076 914 4426</div>
+                <p style="margin:20px 0;">Open to Odoo development, API integration and AI project work.</p>
+                <div style="margin-bottom:15px;"><i class="fas fa-envelope"></i> <a href="mailto:aselagayan1010@gmail.com">aselagayan1010@gmail.com</a></div>
+                <div style="margin-bottom:15px;"><i class="fas fa-phone"></i> 076 914 4426</div>
+                <div><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/asela-g-503687212/" target="_blank">LinkedIn profile</a></div>
             </div>
-            <form>
-                <input type="text" placeholder="Name" style="width:100%; padding:15px; margin-bottom:15px; border-radius:12px; border:1px solid #ddd;">
-                <input type="email" placeholder="Email" style="width:100%; padding:15px; margin-bottom:15px; border-radius:12px; border:1px solid #ddd;">
-                <textarea rows="4" placeholder="Your Message" style="width:100%; padding:15px; margin-bottom:15px; border-radius:12px; border:1px solid #ddd;"></textarea>
+            <form action="mailto:aselagayan1010@gmail.com" method="post" enctype="text/plain">
+                <input type="text" name="name" placeholder="Name" style="width:100%; padding:15px; margin-bottom:15px; border-radius:12px; border:1px solid #ddd;">
+                <input type="email" name="email" placeholder="Email" style="width:100%; padding:15px; margin-bottom:15px; border-radius:12px; border:1px solid #ddd;">
+                <textarea rows="4" name="message" placeholder="Your Message" style="width:100%; padding:15px; margin-bottom:15px; border-radius:12px; border:1px solid #ddd;"></textarea>
                 <button type="submit" class="btn-contact-nav" style="width:100%;">Send Message</button>
             </form>
         </div>
@@ -261,7 +799,7 @@
         }
 
         // Professional Role Rotation
-        const roles = ["Software Engineer", "Odoo Specialist", "Solution Architect", "AI Developer"];
+        const roles = ["Software Engineer", "Odoo Technical & Functional Developer", "Business Solution Architect", "API Integration Engineer", "AI & Python Developer"];
         let rIdx = 0, cIdx = 0, isDeleting = false;
         const target = document.getElementById("feature-text");
 
@@ -292,6 +830,136 @@
             if (window.scrollY > 50) nav.classList.add('sticky');
             else nav.classList.remove('sticky');
         };
+    
+        document.querySelectorAll('.edu-tab').forEach(function(t){
+            t.addEventListener('click', function(){
+                document.querySelectorAll('.edu-tab, .edu-panel').forEach(function(x){ x.classList.remove('active'); });
+                t.classList.add('active');
+                document.querySelectorAll('.edu-panel')[t.dataset.i].classList.add('active');
+            });
+        });
+
+        (function(){
+            var els = document.querySelectorAll('.xp-item');
+            if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('show'); }); return; }
+            var io = new IntersectionObserver(function(en){ en.forEach(function(x){ if (x.isIntersecting) { x.target.classList.add('show'); io.unobserve(x.target); } }); }, { threshold: 0.15 });
+            els.forEach(function(e){ io.observe(e); });
+        })();
+
+        (function(){
+            var cards=document.querySelectorAll('.pj');
+            if(!('IntersectionObserver' in window)){cards.forEach(function(c){c.classList.add('in');});return;}
+            var io=new IntersectionObserver(function(es){es.forEach(function(e){
+                if(e.isIntersecting){var i=Array.prototype.indexOf.call(e.target.parentNode.children,e.target);
+                    e.target.style.transitionDelay=((i%3)*0.12)+'s';e.target.classList.add('in');
+                    setTimeout(function(){e.target.style.transitionDelay='0s';},1200);io.unobserve(e.target);}
+            });},{threshold:0.12});
+            cards.forEach(function(c){io.observe(c);});
+        })();
+
+        (function(){
+            var cs=[].slice.call(document.querySelectorAll('.cc'));
+            var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=cs.indexOf(e.target);e.target.style.transitionDelay=((i%3)*0.1)+'s';e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+            cs.forEach(function(c){io.observe(c);});
+            var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;sio.unobserve(e.target);var b=e.target.querySelector('b'),n=+b.dataset.n,t=0;var h=setInterval(function(){t+=Math.ceil(n/30);if(t>=n){t=n;clearInterval(h);}b.textContent=t+(b.dataset.s||'');},35);});},{threshold:.5});
+            document.querySelectorAll('.cc-stats div').forEach(function(d){sio.observe(d);});
+            var fb=document.querySelectorAll('.cc-filter button');
+            fb.forEach(function(b){b.addEventListener('click',function(){fb.forEach(function(x){x.classList.remove('on');});b.classList.add('on');var f=b.dataset.f;cs.forEach(function(c){var show=f==='all'||c.dataset.cat===f;c.classList.toggle('hide',!show);if(show){c.classList.add('in');c.style.transitionDelay='0s';c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');}});});});
+            var lb=document.getElementById('ccLb'),img=document.getElementById('ccLbImg'),cap=document.getElementById('ccLbCap'),cur=0;
+            function vis(){return cs.filter(function(c){return !c.classList.contains('hide');});}
+            function show(i){var v=vis();cur=(i+v.length)%v.length;var c=v[cur];img.src=c.dataset.src;cap.textContent=c.dataset.title+' — '+c.dataset.iss;lb.classList.add('open');}
+            cs.forEach(function(c){c.addEventListener('click',function(){show(vis().indexOf(c));});});
+            lb.querySelector('.cc-x').onclick=function(){lb.classList.remove('open');};
+            lb.querySelector('.cc-prev').onclick=function(e){e.stopPropagation();show(cur-1);};
+            lb.querySelector('.cc-next').onclick=function(e){e.stopPropagation();show(cur+1);};
+            lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open');});
+            document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+        })();
+
+        (function(){
+            var map=[['HackerRank','#16a34a'],['Science of Apps','#d97706'],['Moratuwa','#9f1239'],['Microsoft','#0078d4'],['Postman','#f26522'],['freeCodeCamp','#0a0a23'],['Odoo','#714b67'],['HP LIFE','#0096d6'],['Great Learning','#2563eb']];
+            document.querySelectorAll('.cc').forEach(function(c){
+                var t=c.dataset.iss;map.forEach(function(m){if(t.indexOf(m[0])>-1)c.style.setProperty('--ic',m[1]);});
+                c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',(x*10)+'deg');c.style.setProperty('--rx',(-y*10)+'deg');});
+                c.addEventListener('mouseleave',function(){c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg');});
+            });
+        })();
+
+        document.querySelectorAll('.pjc').forEach(function(root,ri){
+            var dots=root.nextElementSibling,bar=root.nextElementSibling.nextElementSibling.querySelector('span');
+            var track=root.querySelector('.pjc-track'),cards=[].slice.call(track.children);
+            var idx=0,DELAY=3200+ri*700,paused=false,start=0;
+            function per(){var c=cards[0],g=parseFloat(getComputedStyle(track).columnGap)||32;return Math.max(1,Math.round((root.querySelector('.pjc-view').clientWidth+g)/(c.offsetWidth+g)));}
+            function maxI(){return Math.max(0,cards.length-per());}
+            function build(){dots.innerHTML='';for(var i=0;i<=maxI();i++){(function(i){var b=document.createElement('button');b.setAttribute('aria-label','Go to slide '+(i+1));b.onclick=function(){go(i);};dots.appendChild(b);})(i);}}
+            function render(){var g=parseFloat(getComputedStyle(track).columnGap)||32,w=cards[0].offsetWidth+g,n=per();
+                track.style.transform='translateX('+(-idx*w)+'px)';
+                cards.forEach(function(c,i){c.classList.toggle('vis',i>=idx&&i<idx+n);});
+                [].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===idx);});}
+            function go(i){var m=maxI();idx=i>m?0:(i<0?m:i);render();reset();}
+            function reset(){start=performance.now();}
+            function tick(t){if(!paused){var p=Math.min(1,(t-start)/DELAY);bar.style.width=(p*100)+'%';if(p>=1){go(idx+1);}}requestAnimationFrame(tick);}
+            root.querySelector('.pjc-prev').onclick=function(){go(idx-1);};
+            root.querySelector('.pjc-next').onclick=function(){go(idx+1);};
+            [root,dots].forEach(function(el){el.addEventListener('mouseenter',function(){paused=true;});el.addEventListener('mouseleave',function(){paused=false;reset();});});
+            var tx=0;root.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;paused=true;},{passive:true});
+            root.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(idx+(d<0?1:-1));paused=false;reset();});
+            window.addEventListener('resize',function(){build();if(idx>maxI())idx=maxI();render();});
+            build();render();reset();
+            if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(tick);
+        });
+
+        (function(){
+            var els=document.querySelectorAll('.cnt');
+            function run(el){var n=+el.dataset.count,suf=el.dataset.suf||'',D=1800,t0=null;
+                (function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e)+suf;
+                    if(p<1)requestAnimationFrame(f);else el.closest('.hs').classList.add('done');})(performance.now());}
+            if(!('IntersectionObserver' in window)){els.forEach(function(e){e.textContent=e.dataset.count+(e.dataset.suf||'');});return;}
+            var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target);}});},{threshold:.5});
+            els.forEach(function(e){io.observe(e);});
+        })();
+
+        (function(){
+            var root=document.getElementById('ccp');if(!root)return;
+            var hold=document.getElementById('ccHold'),track=root.querySelector('.ccp-track'),dots=root.nextElementSibling,bar=dots.nextElementSibling.querySelector('span');
+            var all=[].slice.call(hold.children),idx=0,pages=1,DELAY=5200,paused=false,start=0;
+            function layout(){var w=root.clientWidth;return w>980?{c:5,r:2}:(w>640?{c:3,r:2}:{c:2,r:2});}
+            function rebuild(keep){
+                all.forEach(function(c){hold.appendChild(c);c.classList.add('in');c.style.transitionDelay='0s';});
+                track.innerHTML='';var L=layout(),per=L.c*L.r;
+                var vis=all.filter(function(c){return !c.classList.contains('hide');});
+                pages=Math.max(1,Math.ceil(vis.length/per));
+                for(var p=0;p<pages;p++){var pg=document.createElement('div');pg.className='ccp-page';pg.style.gridTemplateColumns='repeat('+L.c+',minmax(0,1fr))';
+                    vis.slice(p*per,(p+1)*per).forEach(function(c){pg.appendChild(c);});track.appendChild(pg);}
+                dots.innerHTML='';for(var i=0;i<pages;i++){(function(i){var b=document.createElement('button');b.setAttribute('aria-label','Page '+(i+1));b.onclick=function(){go(i);};dots.appendChild(b);})(i);}
+                idx=keep?Math.min(idx,pages-1):0;render();reset();}
+            function render(){track.style.transform='translateX('+(-idx*100)+'%)';[].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===idx);});}
+            function go(i){idx=i>=pages?0:(i<0?pages-1:i);render();reset();}
+            function reset(){start=performance.now();}
+            function tick(t){if(!paused&&pages>1){var p=Math.min(1,(t-start)/DELAY);bar.style.width=(p*100)+'%';if(p>=1)go(idx+1);}requestAnimationFrame(tick);}
+            root.querySelector('.pjc-prev').onclick=function(){go(idx-1);};
+            root.querySelector('.pjc-next').onclick=function(){go(idx+1);};
+            [root,dots].forEach(function(el){el.addEventListener('mouseenter',function(){paused=true;});el.addEventListener('mouseleave',function(){paused=false;reset();});});
+            var tx=0;root.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;paused=true;},{passive:true});
+            root.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(idx+(d<0?1:-1));paused=false;reset();});
+            document.querySelectorAll('.cc-filter button').forEach(function(b){b.addEventListener('click',function(){rebuild(false);});});
+            var lw=root.clientWidth;window.addEventListener('resize',function(){if(Math.abs(root.clientWidth-lw)>1){lw=root.clientWidth;rebuild(true);}});
+            rebuild(false);
+            if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(tick);
+        })();
+    </script>
+
+    <script>
+    (function(){
+        var cs=document.querySelectorAll('.sv-card'),st=document.querySelectorAll('.sv-step');
+        cs.forEach(function(c){c.querySelectorAll('li').forEach(function(l,k){l.style.setProperty('--i',k)});
+            c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+                c.classList.add('mv');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.setProperty('--ry',((x-.5)*8)+'deg');c.style.setProperty('--rx',((.5-y)*8)+'deg')});
+            c.addEventListener('mouseleave',function(){c.classList.remove('mv');c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});});
+        var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+        cs.forEach(function(c){io.observe(c)});
+        st.forEach(function(x,k){x.style.transitionDelay=(k*150)+'ms';io.observe(x)});
+    })();
     </script>
 </body>
 </html>
