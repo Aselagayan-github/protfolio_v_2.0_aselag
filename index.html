@@ -1052,10 +1052,10 @@
         document.getElementById('introSkip').addEventListener('click',close);
         setTimeout(close,60000);
         /* Optional: use the downloaded LottieFiles robot if image/robot.json exists */
-        fetch('image/robot.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(data){
+        fetch('image/Ai%20Robot%20Vector%20Art.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(data){
             var sc=document.createElement('script');
             sc.src='https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js';
-            sc.onload=function(){var box=document.getElementById('introBot');box.innerHTML='';lottie.loadAnimation({container:box,renderer:'svg',loop:true,autoplay:true,animationData:data})};
+            sc.onload=function(){var box=document.getElementById('introBot');box.innerHTML='';box.style.width='min(240px,55vw)';box.style.height='min(317px,42vh)';lottie.loadAnimation({container:box,renderer:'svg',loop:true,autoplay:true,animationData:data})};
             document.head.appendChild(sc);
         }).catch(function(){});
     })();
