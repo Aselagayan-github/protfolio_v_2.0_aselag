@@ -450,7 +450,7 @@
         #intro h2{margin:18px 0 6px;font-size:1.5rem;color:#1e1b4b;font-weight:700}
         #intro p{margin:0 0 20px;color:#6b7280;font-size:.95rem}
         .ib-prog{width:min(280px,70vw);height:6px;border-radius:6px;background:#ede9fe;overflow:hidden}
-        .ib-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#6366f1);border-radius:6px;animation:ibProg 10s linear forwards}
+        .ib-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#6366f1);border-radius:6px;animation:ibProg 60s linear forwards}
         @keyframes ibProg{to{width:100%}}
         #introSkip{margin-top:22px;background:none;border:1px solid #c4b5fd;color:#7c3aed;padding:8px 22px;border-radius:30px;font-family:inherit;font-weight:600;cursor:pointer}
         #introSkip:hover{background:#8b5cf6;color:#fff}
@@ -1050,7 +1050,7 @@
         var intro=document.getElementById('intro'),done=false;
         function close(){if(done)return;done=true;intro.classList.add('hide');document.body.classList.remove('intro-lock');setTimeout(function(){intro.remove()},800)}
         document.getElementById('introSkip').addEventListener('click',close);
-        setTimeout(close,10000);
+        setTimeout(close,60000);
         /* Optional: use the downloaded LottieFiles robot if image/robot.json exists */
         fetch('image/robot.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(data){
             var sc=document.createElement('script');
