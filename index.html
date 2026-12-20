@@ -781,11 +781,13 @@
                 <div style="margin-bottom:15px;"><i class="fas fa-phone"></i> 076 914 4426</div>
                 <div><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/asela-g-503687212/" target="_blank">LinkedIn profile</a></div>
             </div>
-            <form action="mailto:aselagayan1010@gmail.com" method="post" enctype="text/plain">
-                <input type="text" name="name" placeholder="Name" style="width:100%; padding:15px; margin-bottom:15px; border-radius:12px; border:1px solid #ddd;">
-                <input type="email" name="email" placeholder="Email" style="width:100%; padding:15px; margin-bottom:15px; border-radius:12px; border:1px solid #ddd;">
-                <textarea rows="4" name="message" placeholder="Your Message" style="width:100%; padding:15px; margin-bottom:15px; border-radius:12px; border:1px solid #ddd;"></textarea>
+            <form id="cForm" novalidate>
+                <input type="text" name="name" placeholder="Name" required style="width:100%; padding:15px; margin-bottom:15px; border-radius:12px; border:1px solid #ddd;">
+                <input type="email" name="email" placeholder="Email" required style="width:100%; padding:15px; margin-bottom:15px; border-radius:12px; border:1px solid #ddd;">
+                <textarea rows="4" name="message" placeholder="Your Message" required style="width:100%; padding:15px; margin-bottom:15px; border-radius:12px; border:1px solid #ddd;"></textarea>
+                <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
                 <button type="submit" class="btn-contact-nav" style="width:100%;">Send Message</button>
+                <p id="cMsg" style="margin-top:12px;font-weight:600;min-height:22px"></p>
             </form>
         </div>
     </section>
@@ -959,6 +961,23 @@
         var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
         cs.forEach(function(c){io.observe(c)});
         st.forEach(function(x,k){x.style.transitionDelay=(k*150)+'ms';io.observe(x)});
+    })();
+    </script>
+
+    <script>
+    (function(){
+        var f=document.getElementById('cForm'),m=document.getElementById('cMsg'),b=f.querySelector('button');
+        f.addEventListener('submit',function(e){e.preventDefault();
+            var d={name:f.name.value,email:f.email.value,message:f.message.value,website:f.website.value};
+            if(!d.name.trim()||!d.message.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){m.style.color='#dc2626';m.textContent='Please fill in your name, a valid email and a message.';return}
+            b.disabled=true;b.textContent='Sending...';m.textContent='';
+            fetch('https://asela-portfolio-contact.netlify.app/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+            .then(function(r){return r.json()}).then(function(j){
+                if(j.ok){m.style.color='#16a34a';m.textContent='Thank you! Your message was sent. I will reply soon.';f.reset()}
+                else{m.style.color='#dc2626';m.textContent=j.error||'Could not send. Please email me directly.'}
+            }).catch(function(){m.style.color='#dc2626';m.textContent='Network error. Please email aselagayan1010@gmail.com directly.'})
+            .finally(function(){b.disabled=false;b.textContent='Send Message'});
+        });
     })();
     </script>
 </body>
